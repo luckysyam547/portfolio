@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Budithi Syampadma Sashank</title>
+  <link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --left-bg: #E2E2E2;
+      --right-bg: #0B0B0B;
+      --navy-900: #0A192F;
+      --navy-800: #0F172A;
+      --blue-600: #2563EB;
+      --blue-50: #EFF6FF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-light: #E2E8F0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F1F5F9;
+      color: var(--text-primary);
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+
+    /* Floating Action Bar (Hidden in Print) */
+    .resume-toolbar {
+      max-width: 900px;
+      margin: 0 auto 1.25rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .btn-back {
+      background: #FFFFFF;
+      color: var(--navy-800);
+    }
+    .btn-back:hover {
+      border-color: var(--blue-600);
+      color: var(--blue-600);
+    }
+
+    .btn-print {
+      background: var(--blue-600);
+      color: #FFFFFF;
+      border-color: var(--blue-600);
+    }
+    .btn-print:hover {
+      background: #1D4ED8;
+    }
+
+    /* A4 Sheet Container */
+    .resume-sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* Diagonal Split-Screen Header (Matching Portfolio Template) */
+    .resume-hero {
+      position: relative;
+      background: var(--right-bg);
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      min-height: 210px;
+      overflow: hidden;
+    }
+
+    .resume-hero-left-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--left-bg);
+      clip-path: polygon(0 0, 62% 0, 52% 100%, 0 100%);
+      z-index: 1;
+    }
+
+    .resume-hero-left {
+      position: relative;
+      z-index: 2;
+      padding: 2.25rem 2.5rem;
+      color: #0B0B0B;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .resume-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #0B0B0B;
+      margin-bottom: 0.4rem;
+    }
+
+    .resume-role {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--blue-600);
+      margin-bottom: 0.35rem;
+    }
+
+    .resume-location {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .resume-hero-right {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .hero-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #E2E8F0;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .hero-contact-item:hover {
+      color: #60A5FA;
+    }
+    .hero-contact-item i {
+      width: 18px;
+      color: #60A5FA;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Resume Body */
+    .resume-body {
+      padding: 2.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .res-section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0B0B0B;
+      border-bottom: 2px solid #0B0B0B;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .res-section-title i {
+      color: var(--blue-600);
+      font-size: 0.9rem;
+    }
+
+    .summary-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2rem;
+    }
+
+    .res-item {
+      margin-bottom: 1rem;
+    }
+    .res-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .res-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .res-item-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .res-item-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--blue-600);
+    }
+
+    .res-item-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .res-bullets {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .res-bullets li {
+      margin-bottom: 0.25rem;
+    }
+
+    .skill-group {
+      margin-bottom: 0.7rem;
+      font-size: 0.88rem;
+    }
+    .skill-group strong {
+      color: var(--navy-900);
+    }
+    .skill-group span {
+      color: var(--text-secondary);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--blue-50);
+      color: var(--navy-800);
+      border: 1px solid #DBEAFE;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .resume-hero {
+        grid-template-columns: 1fr;
+      }
+      .resume-hero-left-bg {
+        clip-path: polygon(0 0, 100% 0, 100% 54%, 0 60%);
+      }
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .resume-body {
+        padding: 1.5rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .resume-toolbar {
+        display: none !important;
+      }
+      .resume-sheet {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .resume-hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="resume-toolbar">
+    <a href="index.html" class="toolbar-btn btn-back">
+      <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+    </a>
+    <button type="button" class="toolbar-btn btn-print" onclick="window.print()">
+      <i class="fa-solid fa-print"></i> Print / Save as PDF
+    </button>
+  </div>
+
+  <main class="resume-sheet">
+    <!-- Diagonal Split-Screen Header -->
+    <header class="resume-hero">
+      <div class="resume-hero-left-bg" aria-hidden="true"></div>
+
+      <div class="resume-hero-left">
+        <h1 class="resume-name">BUDITHI SYAMPADMA SASHANK</h1>
+        <p class="resume-role">Aspiring Software &amp; IT Professional</p>
+        <p class="resume-location">
+          <i class="fa-solid fa-location-dot"></i> Amalapuram, Andhra Pradesh, India
+        </p>
+      </div>
+
+      <div class="resume-hero-right">
+        <a href="mailto:syam.lucky547@gmail.com" class="hero-contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>syam.lucky547@gmail.com</span>
+        </a>
+        <a href="tel:79972855579" class="hero-contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>79972855579</span>
+        </a>
+        <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer" class="hero-contact-item">
+          <i class="fa-brands fa-github"></i>
+          <span>github.com/luckysyam547</span>
+        </a>
+        <a href="https://www.linkedin.com/in/syampadma-sashank-budithi-302b31412" target="_blank" rel="noopener noreferrer" class="hero-contact-item">
+          <i class="fa-brands fa-linkedin-in"></i>
+          <span>linkedin.com/in/syampadma-sashank-budithi-302b31412</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Resume Content -->
+    <div class="resume-body">
+      <!-- Professional Summary -->
+      <section>
+        <h2 class="res-section-title"><i class="fa-solid fa-user"></i> Professional Summary</h2>
+        <p class="summary-text">
+          Third-year Diploma in Computer Engineering student with foundational knowledge of programming, databases, computer networks, operating systems, and Android development. Built a Python-based LAN monitoring and administration dashboard (SLMS) for monitoring 19 computers, using sockets, threading, JSON, and Tkinter. Interested in entry-level opportunities and internships across software development and IT, with additional interests in UI/UX and graphic design. Eager to contribute, learn from a team, and grow through practical work.
+        </p>
+      </section>
+
+      <div class="two-col-grid">
+        <!-- Left Column: Projects & Education -->
+        <div>
+          <section style="margin-bottom: 1.75rem;">
+            <h2 class="res-section-title"><i class="fa-solid fa-laptop-code"></i> Projects</h2>
+            <div class="res-item">
+              <div class="res-item-header">
+                <h3 class="res-item-title">SLMS &mdash; LAN Monitoring &amp; Administration Dashboard</h3>
+              </div>
+              <p class="res-item-sub">Python, socket, threading, JSON, Tkinter</p>
+              <ul class="res-bullets">
+                <li>Developed a Python dashboard for monitoring 19 computers on a local area network.</li>
+                <li>Used sockets and threading for network communication and concurrent tasks.</li>
+                <li>Used JSON and Tkinter in the project technology stack.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section style="margin-bottom: 1.75rem;">
+            <h2 class="res-section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+            <div class="res-item">
+              <div class="res-item-header">
+                <h3 class="res-item-title">Diploma in Computer Engineering</h3>
+                <span class="res-item-meta">In Progress &bull; Exp. 2027</span>
+              </div>
+              <p class="res-item-sub">Andhra Polytechnic, Kakinada</p>
+              <ul class="res-bullets">
+                <li>Third year &middot; Fifth semester</li>
+                <li>Recorded score: 59.33</li>
+              </ul>
+            </div>
+
+            <div class="res-item">
+              <div class="res-item-header">
+                <h3 class="res-item-title">Secondary School Certificate (SSC)</h3>
+                <span class="res-item-meta">Completed 2024</span>
+              </div>
+              <p class="res-item-sub">Sasi EM High School, Velivennu &middot; CBSE</p>
+              <ul class="res-bullets">
+                <li>Score: 74.8%</li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="res-section-title"><i class="fa-solid fa-award"></i> Workshop</h2>
+            <div class="res-item">
+              <div class="res-item-header">
+                <h3 class="res-item-title">Generative AI Workshop</h3>
+                <span class="res-item-meta">IncuXAI &middot; 2026</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Skills, Strengths, Languages -->
+        <div>
+          <section style="margin-bottom: 1.75rem;">
+            <h2 class="res-section-title"><i class="fa-solid fa-microchip"></i> Technical Skills</h2>
+            <div class="skill-group">
+              <strong>Programming:</strong> <span>Python, Java, C++, C</span>
+            </div>
+            <div class="skill-group">
+              <strong>Web:</strong> <span>HTML, CSS</span>
+            </div>
+            <div class="skill-group">
+              <strong>Databases:</strong> <span>SQL, MongoDB</span>
+            </div>
+            <div class="skill-group">
+              <strong>Tools:</strong> <span>Git, GitHub, Visual Studio Code, Android Studio</span>
+            </div>
+            <div class="skill-group">
+              <strong>Academic Foundations:</strong> <span>Data Structures, Database Management Systems (DBMS), Computer Networks, Operating Systems, Android Development</span>
+            </div>
+            <div class="skill-group">
+              <strong>Design Tools &amp; Interests:</strong> <span>Figma, Canva, Photoshop; UI/UX and graphic design</span>
+            </div>
+          </section>
+
+          <section style="margin-bottom: 1.75rem;">
+            <h2 class="res-section-title"><i class="fa-solid fa-bolt"></i> Professional Strengths</h2>
+            <div class="pill-row">
+              <span class="pill">Communication</span>
+              <span class="pill">Teamwork</span>
+              <span class="pill">Problem-solving</span>
+              <span class="pill">Time management</span>
+              <span class="pill">Leadership</span>
+              <span class="pill">Adaptability</span>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="res-section-title"><i class="fa-solid fa-language"></i> Languages</h2>
+            <div class="pill-row">
+              <span class="pill">English</span>
+              <span class="pill">Telugu</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  
+
   <!-- Primary Meta Tags -->
   <title>Budithi Syampadma Sashank | Software &amp; IT Engineer Portfolio</title>
   <meta name="title" content="Budithi Syampadma Sashank | Software & IT Engineer Portfolio">
@@ -15,7 +15,7 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://luckysyam547.github.io/">
+  <meta property="og:url" content="https://syamportfolio.jo3.org/">
   <meta property="og:title" content="Budithi Syampadma Sashank | Software &amp; IT Engineer Portfolio">
   <meta property="og:description" content="Portfolio of Budithi Syampadma Sashank — Computer Engineering Student targeting software development and IT engineering roles. Featured project: SLMS.">
   <meta property="og:image" content="assets/avatar.svg">
@@ -23,10 +23,10 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
 
-  <!-- Google Fonts: Inter & Outfit -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -38,45 +38,33 @@
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Announcement / Fresher Status Bar -->
-  <aside class="status-topbar" aria-label="Current Status Announcement">
-    <div class="container status-inner">
-      <span class="status-badge"><span class="pulse-dot"></span> Actively Seeking Software &amp; IT Opportunities</span>
-      <span class="status-text">Computer Engineering Diploma Student &bull; Amalapuram, AP, India</span>
-      <a href="#contact" class="status-action">Get in Touch &rarr;</a>
-    </div>
-  </aside>
-
-  <!-- Main Navigation Header -->
+  <!-- Sticky Navigation Header (Overlays Hero cleanly, turns solid white on scroll) -->
   <header class="site-header" id="header">
     <div class="container header-container">
       <a href="#home" class="brand-logo" aria-label="Budithi Syampadma Sashank Homepage">
-        <span class="brand-initials">BSS</span>
-        <div class="brand-text">
-          <span class="brand-name">Budithi Syampadma Sashank</span>
-          <span class="brand-tagline">Software &bull; Systems &bull; IT</span>
-        </div>
+        <svg class="brand-svg" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+          <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+          <text x="24" y="29" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="currentColor">BS</text>
+        </svg>
       </a>
 
       <!-- Desktop Nav -->
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
-          <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
-          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About me</a></li>
           <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Portfolio</a></li>
           <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
           <li class="nav-item"><a href="#workshops" class="nav-link">Workshops</a></li>
-          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="resume.html" class="nav-link">Resume</a></li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-cta-pill">CONTACT ME</a>
+          </li>
         </ul>
       </nav>
 
-      <!-- Action Button & Mobile Toggle -->
+      <!-- Mobile Toggle -->
       <div class="header-actions">
-        <button type="button" class="btn btn-outline-sm resume-btn" id="resumeHeaderBtn" title="Resume status & details">
-          <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-          <span>Resume</span>
-        </button>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation menu">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -100,16 +88,16 @@
     <ul class="drawer-list">
       <li><a href="#home" class="drawer-link"><i class="fa-solid fa-house"></i> Home</a></li>
       <li><a href="#about" class="drawer-link"><i class="fa-solid fa-user"></i> About Me</a></li>
-      <li><a href="#skills" class="drawer-link"><i class="fa-solid fa-microchip"></i> Skills &amp; Tech</a></li>
-      <li><a href="#projects" class="drawer-link"><i class="fa-solid fa-laptop-code"></i> Featured Project (SLMS)</a></li>
+      <li><a href="#skills" class="drawer-link"><i class="fa-solid fa-microchip"></i> Skills</a></li>
+      <li><a href="#projects" class="drawer-link"><i class="fa-solid fa-laptop-code"></i> Portfolio (SLMS)</a></li>
       <li><a href="#education" class="drawer-link"><i class="fa-solid fa-graduation-cap"></i> Education</a></li>
       <li><a href="#workshops" class="drawer-link"><i class="fa-solid fa-award"></i> Workshops</a></li>
-      <li><a href="#contact" class="drawer-link"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+      <li><a href="#contact" class="drawer-link"><i class="fa-solid fa-envelope"></i> Contact Me</a></li>
     </ul>
     <div class="drawer-footer">
-      <button type="button" class="btn btn-primary btn-block resume-btn">
-        <i class="fa-regular fa-file-pdf"></i> View Resume Placeholder
-      </button>
+      <a href="resume.html" class="btn btn-primary btn-block">
+        <i class="fa-regular fa-file-pdf"></i> View / Print Resume
+      </a>
     </div>
   </div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -117,92 +105,50 @@
   <!-- Main Content Body -->
   <main id="main-content">
 
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="home">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="hero-label">
-            <span class="badge-role"><i class="fa-solid fa-terminal"></i> Aspiring Software &amp; IT Professional</span>
-            <span class="badge-status"><i class="fa-solid fa-location-dot"></i> Amalapuram, AP</span>
-          </div>
-          <h1 class="hero-title">
-            Hi, I'm <span class="highlight-navy">Budithi Syampadma Sashank</span>
-          </h1>
-          <p class="hero-subtitle">
-            Computer Engineering Diploma student (3rd Year, expected 2027) with hands-on expertise in 
-            <strong class="text-navy">Python, LAN Socket Programming, Data Structures, and Core CS Fundamentals</strong>. 
-            Eager to contribute and grow across software engineering, IT operations, backend services, and application development roles.
-          </p>
+    <!-- DIAGONAL SPLIT-SCREEN HERO SECTION (Template Match) -->
+    <section class="split-hero" id="home">
+      <div class="split-hero-bg-left" aria-hidden="true"></div>
+      <div class="split-hero-bg-right" aria-hidden="true"></div>
 
-          <div class="hero-highlights">
-            <div class="highlight-item">
-              <i class="fa-solid fa-network-wired"></i>
-              <div>
-                <strong>Network Programming</strong>
-                <span>Socket, Threading, JSON</span>
-              </div>
-            </div>
-            <div class="highlight-item">
-              <i class="fa-solid fa-code"></i>
-              <div>
-                <strong>Multi-Language Basics</strong>
-                <span>Python, Java, C++, C, SQL</span>
-              </div>
-            </div>
-            <div class="highlight-item">
-              <i class="fa-solid fa-bullseye"></i>
-              <div>
-                <strong>Broad IT Alignment</strong>
-                <span>Dev, Systems &amp; Support</span>
-              </div>
-            </div>
-          </div>
+      <div class="container split-hero-container">
+        <!-- Left Side Content (Light Background) -->
+        <div class="split-hero-left">
+          <p class="hero-greeting">Hi, I am</p>
+          <h1 class="hero-fullname">Budithi Syampadma Sashank</h1>
+          <p class="hero-role">Software &amp; IT Engineer / Computer Engineering Student</p>
 
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary">
-              <i class="fa-solid fa-diagram-project"></i> Explore Featured Project (SLMS)
+          <div class="hero-square-socials">
+            <a href="mailto:syam.lucky547@gmail.com" class="square-social-btn" title="Email: syam.lucky547@gmail.com" aria-label="Email Budithi Syampadma Sashank">
+              <i class="fa-solid fa-at"></i>
             </a>
-            <a href="#contact" class="btn btn-secondary">
-              <i class="fa-solid fa-paper-plane"></i> Connect With Me
-            </a>
-            <button type="button" class="btn btn-outline resume-btn">
-              <i class="fa-regular fa-file-lines"></i> Resume Placeholder
-            </button>
-          </div>
-
-          <div class="hero-social-strip">
-            <span class="social-label">Connect:</span>
-            <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub - luckysyam547">
+            <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer" class="square-social-btn" title="GitHub - luckysyam547" aria-label="GitHub Profile">
               <i class="fa-brands fa-github"></i>
-              <span class="sr-only">GitHub</span>
             </a>
-            <a href="https://www.linkedin.com/in/syampadma-sashank-budithi" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn Profile">
+            <a href="https://www.linkedin.com/in/syampadma-sashank-budithi-302b31412" target="_blank" rel="noopener noreferrer" class="square-social-btn" title="LinkedIn Profile" aria-label="LinkedIn Profile">
               <i class="fa-brands fa-linkedin-in"></i>
-              <span class="sr-only">LinkedIn</span>
             </a>
-            <button type="button" class="social-icon-btn copy-btn" data-copy-val="luckysyam547" title="Copy GitHub Username">
-              <i class="fa-solid fa-copy"></i>
-              <span class="sr-only">Copy GitHub ID</span>
-            </button>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="avatar-card">
-            <div class="avatar-wrapper">
-              <img src="assets/avatar.svg" alt="Budithi Syampadma Sashank monogram avatar" class="avatar-img" width="320" height="320">
-            </div>
-            <div class="avatar-meta">
-              <div class="meta-title">BUDITHI SYAMPADMA SASHANK</div>
-              <div class="meta-subtitle">Diploma in Computer Engineering</div>
-              <div class="meta-inst">Andhra Polytechnic, Kakinada</div>
-            </div>
-            <div class="avatar-pills">
-              <span class="pill"><i class="fa-solid fa-check"></i> 5th Sem / 3rd Yr</span>
-              <span class="pill"><i class="fa-solid fa-graduation-cap"></i> Class of 2027</span>
-              <span class="pill"><i class="fa-solid fa-laptop"></i> Fresher</span>
-            </div>
-          </div>
+        <!-- Right Side Visual (Black Diagonal Side) -->
+        <div class="split-hero-right">
+          <img src="assets/hero-portrait.svg" alt="Budithi Syampadma Sashank stylized engineering portrait" class="hero-portrait-img" width="460" height="540">
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIEF INTRO STRIP (Matching Dark Contrast Band below Split Hero) -->
+    <section class="intro-strip" aria-label="Fresher Career Summary">
+      <div class="container intro-strip-inner">
+        <div class="intro-strip-text">
+          <h2 class="intro-strip-title">OPEN TO SOFTWARE &amp; IT ROLES</h2>
+          <p>
+            3rd Year (5th Semester) Diploma in Computer Engineering student at <strong>Andhra Polytechnic, Kakinada</strong> (Expected 2027), based in <strong>Amalapuram, Andhra Pradesh, India</strong>. Hands-on builder in Python, Java, C++, C, SQL, MongoDB, and LAN socket systems (<strong>SLMS</strong>).
+          </p>
+        </div>
+        <div class="intro-strip-actions">
+          <a href="#projects" class="btn-strip-outline">VIEW SLMS PROJECT</a>
+          <a href="resume.html" class="btn-strip-outline">VIEW / PRINT RESUME</a>
         </div>
       </div>
     </section>
@@ -211,29 +157,32 @@
     <section class="section section-about" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Profile Summary</span>
-          <h2 class="section-title">About Me</h2>
-          <div class="title-underline"></div>
+          <div class="boxed-title-wrap">
+            <h2 class="boxed-title">ABOUT ME</h2>
+          </div>
+          <p class="section-desc">
+            Passionate about software systems, clean code, and continuous learning across development and IT operations.
+          </p>
         </div>
 
         <div class="about-grid">
           <div class="about-story">
-            <h3 class="about-heading">Passionate About Software Systems, Code &amp; Continuous Learning</h3>
+            <h3 class="about-heading">Computer Engineering Student &amp; Aspiring Software / IT Professional</h3>
             <p>
-              I am <strong>Budithi Syampadma Sashank</strong>, a motivated Computer Engineering student from 
-              <strong>Amalapuram, Andhra Pradesh, India</strong>, currently pursuing my Diploma at 
+              I am <strong>Budithi Syampadma Sashank</strong>, a motivated Computer Engineering student from
+              <strong>Amalapuram, Andhra Pradesh, India</strong>, currently pursuing my Diploma at
               <strong>Andhra Polytechnic, Kakinada</strong> (3rd year / 5th semester, expected graduation in 2027).
             </p>
             <p>
-              My technical journey bridges core computer science theory with practical implementation. Through developing my 
-              flagship project <strong>SLMS</strong>, I gained hands-on experience in <strong>Python socket programming</strong>, 
-              <strong>multi-threaded communication</strong>, and <strong>desktop GUI architectures</strong> that monitor and coordinate 
+              My technical journey bridges core computer science theory with practical implementation. Through developing my
+              flagship project <strong>SLMS</strong>, I gained hands-on experience in <strong>Python socket programming</strong>,
+              <strong>multi-threaded communication</strong>, and <strong>desktop GUI architectures</strong> that monitor and coordinate
               19 computers across a local area network.
             </p>
             <p>
-              Having a strong analytical mindset developed through competitive academic preparation (74.8% in CBSE SSC from Sasi EM High School), 
-              I am positioned to take on <strong>entry-level / fresher roles</strong> across <strong>Software Engineering, Backend Development, 
-              Python Programming, IT Support &amp; Systems, and Quality Engineering</strong>.
+              Backed by strong secondary academics (74.8% in CBSE SSC from Sasi EM High School, Velivennu),
+              I am positioned for <strong>entry-level / fresher roles</strong> across <strong>Software Engineering, Backend Development,
+              Python Programming, IT Support &amp; Systems, and Application Development</strong>.
             </p>
 
             <div class="strengths-box">
@@ -270,11 +219,7 @@
                 </li>
                 <li>
                   <span class="fact-label">Current Status:</span>
-                  <span class="fact-value">3rd Year (5th Semester)</span>
-                </li>
-                <li>
-                  <span class="fact-label">Expected Graduation:</span>
-                  <span class="fact-value">2027</span>
+                  <span class="fact-value">3rd Year (5th Semester) &bull; Exp. 2027</span>
                 </li>
                 <li>
                   <span class="fact-label">Target Roles:</span>
@@ -300,7 +245,7 @@
 
             <!-- Soft Skills Card -->
             <div class="info-card">
-              <h4 class="card-heading"><i class="fa-solid fa-people-group"></i> Interpersonal &amp; Soft Skills</h4>
+              <h4 class="card-heading"><i class="fa-solid fa-people-group"></i> Soft Skills</h4>
               <div class="soft-skills-tags">
                 <span class="tag"><i class="fa-solid fa-comments"></i> Communication</span>
                 <span class="tag"><i class="fa-solid fa-users"></i> Teamwork</span>
@@ -319,9 +264,9 @@
     <section class="section section-skills bg-light-alt" id="skills">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Technical Competencies</span>
-          <h2 class="section-title">Skills &amp; Technologies</h2>
-          <div class="title-underline"></div>
+          <div class="boxed-title-wrap">
+            <h2 class="boxed-title">SKILLS</h2>
+          </div>
           <p class="section-desc">A structured inventory of programming languages, core academic fundamentals, developer tools, and creative design suites.</p>
         </div>
 
@@ -547,23 +492,23 @@
       </div>
     </section>
 
-    <!-- FEATURED PROJECT SECTION: SLMS -->
+    <!-- PORTFOLIO / FEATURED PROJECT SECTION: SLMS -->
     <section class="section section-projects" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Flagship Engineering Work</span>
-          <h2 class="section-title">Featured Project</h2>
-          <div class="title-underline"></div>
+          <div class="boxed-title-wrap">
+            <h2 class="boxed-title">PORTFOLIO</h2>
+          </div>
           <p class="section-desc">Practical system implementation demonstrating networking, concurrency, serialization, and GUI design.</p>
         </div>
 
         <div class="featured-project-card">
           <div class="project-header-bar">
             <div class="project-badge">
-              <i class="fa-solid fa-star"></i> Flagship Academic Project
+              <i class="fa-solid fa-star"></i> Flagship Project
             </div>
             <div class="project-status">
-              <span class="pulse-dot"></span> Confirmed Implementation
+              <span class="pulse-dot"></span> Verified Implementation
             </div>
           </div>
 
@@ -582,9 +527,9 @@
               </div>
 
               <p class="project-desc">
-                <strong>SLMS</strong> is a custom-engineered Python-based Local Area Network (LAN) monitoring and administration 
-                system designed to monitor and manage a cluster of <strong>19 computers</strong> simultaneously. 
-                Built to solve the challenges of computer laboratory administration, SLMS provides real-time node connectivity verification, 
+                <strong>SLMS</strong> is a custom-engineered Python-based Local Area Network (LAN) monitoring and administration
+                dashboard built to monitor <strong>19 computers</strong> simultaneously.
+                Designed for practical network administration, SLMS provides real-time node connectivity verification,
                 centralized state tracking, and asynchronous diagnostics.
               </p>
 
@@ -621,12 +566,11 @@
 
               <div class="project-tech-tags">
                 <span class="tech-tag"><i class="fa-brands fa-python"></i> Python</span>
-                <span class="tech-tag"><i class="fa-solid fa-plug"></i> Sockets (socket module)</span>
-                <span class="tech-tag"><i class="fa-solid fa-arrows-split-up-and-left"></i> Threading</span>
-                <span class="tech-tag"><i class="fa-solid fa-brackets-curly"></i> JSON Serialization</span>
-                <span class="tech-tag"><i class="fa-solid fa-window-maximize"></i> Tkinter GUI</span>
-                <span class="tech-tag"><i class="fa-solid fa-server"></i> Client-Server Architecture</span>
-                <span class="tech-tag"><i class="fa-solid fa-network-wired"></i> 19 LAN Nodes</span>
+                <span class="tech-tag"><i class="fa-solid fa-plug"></i> socket</span>
+                <span class="tech-tag"><i class="fa-solid fa-arrows-split-up-and-left"></i> threading</span>
+                <span class="tech-tag"><i class="fa-solid fa-brackets-curly"></i> JSON</span>
+                <span class="tech-tag"><i class="fa-solid fa-window-maximize"></i> Tkinter</span>
+                <span class="tech-tag"><i class="fa-solid fa-network-wired"></i> 19 Computers</span>
               </div>
 
               <div class="project-actions">
@@ -634,17 +578,11 @@
                   <i class="fa-solid fa-circle-info"></i> View System Architecture Deep-Dive
                 </button>
                 <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer" class="btn btn-outline" title="GitHub Profile">
-                  <i class="fa-brands fa-github"></i> Developer Profile on GitHub
+                  <i class="fa-brands fa-github"></i> GitHub Profile
                 </a>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Note about verified project details -->
-        <div class="project-note-banner">
-          <i class="fa-solid fa-circle-check text-navy"></i>
-          <span><strong>Project Authenticity:</strong> Developed and verified under the confirmed name <strong>SLMS</strong> by Budithi Syampadma Sashank for academic and practical laboratory administration.</span>
         </div>
       </div>
     </section>
@@ -653,9 +591,9 @@
     <section class="section section-education bg-light-alt" id="education">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Academic Credentials</span>
-          <h2 class="section-title">Education</h2>
-          <div class="title-underline"></div>
+          <div class="boxed-title-wrap">
+            <h2 class="boxed-title">EDUCATION</h2>
+          </div>
           <p class="section-desc">Formal technical and secondary education records with verified scores and institutions.</p>
         </div>
 
@@ -668,7 +606,7 @@
             </div>
             <div class="timeline-card">
               <div class="timeline-badge-row">
-                <span class="badge-timeline-year">Current &bull; 2024 &ndash; 2027 (Expected)</span>
+                <span class="badge-timeline-year">3rd Year / 5th Semester &bull; Expected 2027</span>
                 <span class="badge-score"><i class="fa-solid fa-chart-line"></i> Score: 59.33%</span>
               </div>
               <h3 class="timeline-degree">Diploma in Computer Engineering</h3>
@@ -680,17 +618,16 @@
               </p>
               <div class="timeline-details">
                 <p>
-                  <strong>Current Standing:</strong> 3rd Year / 5th Semester student actively mastering core computer engineering principles, software development, and systems administration.
+                  Currently in 3rd year / 5th semester, building practical foundations across software development, databases, computer networks, and operating systems.
                 </p>
                 <div class="academic-focus">
-                  <span class="focus-title">Core Subjects Completed / In-Progress:</span>
+                  <span class="focus-title">Core Academic Areas:</span>
                   <div class="focus-tags">
                     <span>Data Structures</span>
-                    <span>Database Management Systems (DBMS)</span>
+                    <span>DBMS</span>
                     <span>Computer Networks</span>
                     <span>Operating Systems</span>
                     <span>Android Development</span>
-                    <span>Programming in C, C++, Java &amp; Python</span>
                   </div>
                 </div>
               </div>
@@ -716,7 +653,7 @@
               </p>
               <div class="timeline-details">
                 <p>
-                  Completed secondary schooling under the Central Board of Secondary Education (CBSE) curriculum with a distinguished score of 74.8%, demonstrating strong fundamentals in Mathematics, Science, and Analytical Reasoning.
+                  Completed secondary schooling under the Central Board of Secondary Education (CBSE) curriculum with a score of 74.8% in 2024.
                 </p>
               </div>
             </div>
@@ -726,18 +663,17 @@
       </div>
     </section>
 
-    <!-- WORKSHOPS & CERTIFICATION READINESS SECTION -->
+    <!-- WORKSHOPS SECTION -->
     <section class="section section-workshops" id="workshops">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Continuous Learning &amp; Upskilling</span>
-          <h2 class="section-title">Workshops &amp; Training</h2>
-          <div class="title-underline"></div>
+          <div class="boxed-title-wrap">
+            <h2 class="boxed-title">WORKSHOPS</h2>
+          </div>
           <p class="section-desc">Active participation in modern technology workshops and emerging AI developments.</p>
         </div>
 
         <div class="workshops-grid">
-          <!-- Featured Workshop -->
           <div class="workshop-card featured-workshop">
             <div class="workshop-icon-wrap">
               <i class="fa-solid fa-brain"></i>
@@ -749,37 +685,12 @@
               </div>
               <h3 class="workshop-title">Generative AI Workshop</h3>
               <p class="workshop-desc">
-                Intensive workshop exploring Generative AI foundations, prompt engineering architectures, transformer models, 
-                and the practical application of GenAI paradigms in modern software solutions and automated tooling.
+                Participated in the Generative AI workshop organized by IncuXAI in 2026, exploring foundational AI concepts, modern generative workflows, and practical applications.
               </p>
               <div class="workshop-tags">
                 <span class="tag">Generative AI</span>
                 <span class="tag">IncuXAI</span>
-                <span class="tag">Emerging Tech</span>
-                <span class="tag">AI Workflows</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Academic & Self-Directed Exploration -->
-          <div class="workshop-card">
-            <div class="workshop-icon-wrap">
-              <i class="fa-solid fa-laptop-code"></i>
-            </div>
-            <div class="workshop-content">
-              <div class="workshop-meta">
-                <span class="workshop-year"><i class="fa-regular fa-calendar-check"></i> Ongoing</span>
-                <span class="workshop-org"><i class="fa-solid fa-user-gear"></i> Self-Directed &amp; College Labs</span>
-              </div>
-              <h3 class="workshop-title">Hands-on System Lab Work</h3>
-              <p class="workshop-desc">
-                Continuous practical laboratory sessions in networking, database administration, and Python script design. 
-                Regularly practicing coding challenges, socket experiments, and UI mockups.
-              </p>
-              <div class="workshop-tags">
-                <span class="tag">Socket Programming</span>
-                <span class="tag">LAN Administration</span>
-                <span class="tag">UI Prototyping</span>
+                <span class="tag">2026</span>
               </div>
             </div>
           </div>
@@ -791,9 +702,9 @@
     <section class="section section-contact bg-light-alt" id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">Get In Touch</span>
-          <h2 class="section-title">Contact &amp; Connect</h2>
-          <div class="title-underline"></div>
+          <div class="boxed-title-wrap">
+            <h2 class="boxed-title">CONTACT</h2>
+          </div>
           <p class="section-desc">Open for entry-level / fresher roles in Software Engineering, IT Support, Python Development, and Systems Administration.</p>
         </div>
 
@@ -803,7 +714,7 @@
             <div class="contact-card">
               <h3 class="card-heading">Contact Information</h3>
               <p class="contact-intro">
-                Feel free to reach out directly through GitHub, LinkedIn, or the contact form. All official contact details are clearly marked below.
+                Reach out directly via email, phone, GitHub, LinkedIn, or the message form below.
               </p>
 
               <div class="contact-items">
@@ -814,6 +725,34 @@
                     <span class="contact-label">Location</span>
                     <span class="contact-value">Amalapuram, Andhra Pradesh, India</span>
                   </div>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-item">
+                  <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                  <div class="contact-meta">
+                    <span class="contact-label">Email Address</span>
+                    <a href="mailto:syam.lucky547@gmail.com" class="contact-link">
+                      syam.lucky547@gmail.com
+                    </a>
+                  </div>
+                  <button type="button" class="btn-copy-sm copy-btn" data-copy-val="syam.lucky547@gmail.com" title="Copy Email Address">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+
+                <!-- Phone -->
+                <div class="contact-item">
+                  <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                  <div class="contact-meta">
+                    <span class="contact-label">Phone</span>
+                    <a href="tel:79972855579" class="contact-link">
+                      79972855579
+                    </a>
+                  </div>
+                  <button type="button" class="btn-copy-sm copy-btn" data-copy-val="79972855579" title="Copy Phone Number">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
                 </div>
 
                 <!-- GitHub -->
@@ -832,58 +771,21 @@
                   <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
                   <div class="contact-meta">
                     <span class="contact-label">LinkedIn Profile</span>
-                    <a href="https://www.linkedin.com/in/syampadma-sashank-budithi" target="_blank" rel="noopener noreferrer" class="contact-link">
-                      linkedin.com/in/syampadma-sashank-budithi <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <a href="https://www.linkedin.com/in/syampadma-sashank-budithi-302b31412" target="_blank" rel="noopener noreferrer" class="contact-link">
+                      linkedin.com/in/syampadma-sashank-budithi-302b31412 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                   </div>
                 </div>
 
-                <!-- Email (Confirmed Placeholder) -->
-                <div class="contact-item placeholder-item">
-                  <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-                  <div class="contact-meta">
-                    <div class="label-badge-row">
-                      <span class="contact-label">Email Address</span>
-                      <span class="placeholder-badge">Editable Placeholder</span>
-                    </div>
-                    <span class="contact-value font-mono" id="emailPlaceholderVal">[YOUR_EMAIL@DOMAIN.COM]</span>
-                    <span class="placeholder-hint">Replace with your active email in index.html</span>
-                  </div>
-                  <button type="button" class="btn-copy-sm copy-btn" data-copy-val="[YOUR_EMAIL@DOMAIN.COM]" title="Copy Email Placeholder">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                </div>
-
-                <!-- Phone (Confirmed Placeholder) -->
-                <div class="contact-item placeholder-item">
-                  <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-                  <div class="contact-meta">
-                    <div class="label-badge-row">
-                      <span class="contact-label">Phone / WhatsApp</span>
-                      <span class="placeholder-badge">Editable Placeholder</span>
-                    </div>
-                    <span class="contact-value font-mono" id="phonePlaceholderVal">[+91-XXXXXXXXXX]</span>
-                    <span class="placeholder-hint">Replace with your active phone number</span>
-                  </div>
-                  <button type="button" class="btn-copy-sm copy-btn" data-copy-val="[+91-XXXXXXXXXX]" title="Copy Phone Placeholder">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
-                </div>
-
-                <!-- Resume Placeholder -->
-                <div class="contact-item placeholder-item">
+                <!-- Resume -->
+                <div class="contact-item">
                   <div class="contact-icon"><i class="fa-solid fa-file-pdf"></i></div>
                   <div class="contact-meta">
-                    <div class="label-badge-row">
-                      <span class="contact-label">Curriculum Vitae / Resume</span>
-                      <span class="placeholder-badge">Ready for Upload</span>
-                    </div>
-                    <span class="contact-value">Resume File: assets/resume.pdf</span>
-                    <span class="placeholder-hint">Place your PDF in the assets directory</span>
+                    <span class="contact-label">Resume / CV</span>
+                    <a href="resume.html" class="contact-link">
+                      Open Styled Resume (Print / Save as PDF) <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
                   </div>
-                  <button type="button" class="btn-copy-sm resume-btn" title="View Resume Instructions">
-                    <i class="fa-solid fa-eye"></i>
-                  </button>
                 </div>
               </div>
             </div>
@@ -894,7 +796,7 @@
             <div class="form-card">
               <h3 class="card-heading">Send a Direct Message</h3>
               <p class="form-intro">
-                Recruiters, mentors, and collaborators can send a message directly using this verified functional form.
+                Recruiters, mentors, and collaborators can send a message directly using this form.
               </p>
 
               <form id="contactForm" class="contact-form" novalidate>
@@ -902,7 +804,7 @@
                   <label for="senderName" class="form-label">Your Name <span class="required">*</span></label>
                   <div class="input-wrap">
                     <i class="fa-regular fa-user input-icon"></i>
-                    <input type="text" id="senderName" name="senderName" class="form-input" placeholder="e.g. John Doe / HR Manager" required>
+                    <input type="text" id="senderName" name="senderName" class="form-input" placeholder="e.g. Recruiter / Hiring Manager" required>
                   </div>
                   <div class="error-msg" id="nameError">Please enter your name.</div>
                 </div>
@@ -947,52 +849,50 @@
       </div>
     </section>
 
+    <!-- THANK YOU MODULE (Closing Section) -->
+    <section class="section section-thanks" id="thanks">
+      <div class="container">
+        <div class="thanks-frame">
+          <div class="thanks-accent-burst" aria-hidden="true"></div>
+          <h2 class="thanks-heading">Thank<br>You</h2>
+          <p class="thanks-subtext">
+            Thank you for taking the time to review my portfolio. I am eager to contribute, learn from an experienced engineering team, and grow across software development and IT roles.
+          </p>
+          <div class="thanks-actions">
+            <a href="resume.html" class="btn btn-primary">
+              <i class="fa-regular fa-file-lines"></i> View / Print Resume
+            </a>
+            <a href="mailto:syam.lucky547@gmail.com" class="btn btn-outline">
+              <i class="fa-regular fa-envelope"></i> syam.lucky547@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-left">
-        <div class="footer-brand">
-          <span class="brand-initials">BSS</span>
-          <span class="footer-name">Budithi Syampadma Sashank</span>
-        </div>
-        <p class="footer-desc">
-          Computer Engineering Diploma Student &bull; Andhra Polytechnic, Kakinada &bull; Amalapuram, AP.
-        </p>
-      </div>
+    <div class="container footer-inner-centered">
+      <a href="#home" class="back-to-top-minimal" id="backToTopBtn" aria-label="Back to top of page">
+        <i class="fa-solid fa-angles-up"></i>
+        <span>BACK TO TOP</span>
+      </a>
 
-      <div class="footer-center">
-        <ul class="footer-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">SLMS Project</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-right">
-        <div class="footer-socials">
-          <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/syampadma-sashank-budithi" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-        </div>
-        <a href="#home" class="back-to-top" id="backToTopBtn" aria-label="Back to top of page">
-          <i class="fa-solid fa-arrow-up"></i> Top
+      <div class="footer-socials-centered">
+        <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/syampadma-sashank-budithi-302b31412" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:syam.lucky547@gmail.com" class="social-link" title="Email">
+          <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
-    </div>
 
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>&copy; <span id="currentYear">2026</span> Budithi Syampadma Sashank. Clean minimal light design portfolio.</p>
-        <p class="footer-note">Built for software &amp; IT engineering career opportunities.</p>
-      </div>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> <strong>Budithi Syampadma Sashank</strong> &bull; Amalapuram, Andhra Pradesh, India.</p>
     </div>
   </footer>
 
@@ -1012,9 +912,8 @@
         <div class="modal-section">
           <h4><i class="fa-solid fa-circle-nodes text-navy"></i> System Objectives</h4>
           <p>
-            The <strong>SLMS</strong> (System &amp; LAN Monitoring Suite) was engineered to tackle computer lab administration 
-            challenges by providing a lightweight, low-overhead monitoring solution that tracks <strong>19 connected computers</strong> 
-            simultaneously without requiring heavy third-party enterprise agent installations.
+            <strong>SLMS</strong> is a Python-based LAN monitoring and administration dashboard engineered to monitor <strong>19 connected computers</strong>
+            simultaneously in a local area network.
           </p>
         </div>
 
@@ -1023,19 +922,19 @@
           <div class="modal-specs-grid">
             <div class="spec-card">
               <strong>Socket Layer:</strong>
-              <p>Raw TCP/IP socket connections establish reliable bi-directional communication channels between the administrative server and client nodes.</p>
+              <p>TCP/IP socket connections establish reliable bi-directional communication between the dashboard server and client nodes.</p>
             </div>
             <div class="spec-card">
               <strong>Multi-Threading Engine:</strong>
-              <p>Python's <code>threading</code> module spawns non-blocking worker threads to service incoming node telemetries concurrently, avoiding GUI stutter.</p>
+              <p>Python's <code>threading</code> module handles concurrent client telemetry without blocking the GUI.</p>
             </div>
             <div class="spec-card">
               <strong>Structured Framing:</strong>
-              <p>State payloads, client machine heartbeats, and commands are encoded into structured <code>JSON</code> strings with fixed-length message delimiters.</p>
+              <p>Node status payloads and commands are exchanged using structured <code>JSON</code> messages.</p>
             </div>
             <div class="spec-card">
               <strong>Tkinter Administration GUI:</strong>
-              <p>Native cross-platform Python GUI providing instant visual grid indicators of all 19 computers, active IP addresses, and connectivity logs.</p>
+              <p>Desktop interface displaying live status across all 19 monitored computers.</p>
             </div>
           </div>
         </div>
@@ -1043,23 +942,20 @@
         <div class="modal-section">
           <h4><i class="fa-solid fa-code text-navy"></i> Architecture Flow</h4>
           <pre class="code-preview"><code>[ 19 LAN Client PCs ]
-   ├── PC-01 (192.168.1.101)  ── TCP Heartbeat (JSON) ──┐
-   ├── PC-02 (192.168.1.102)  ── TCP Heartbeat (JSON) ──┤
-   ├── ...                                             ──┼──&gt; [ SLMS Central Server ]
-   └── PC-19 (192.168.1.119)  ── TCP Heartbeat (JSON) ──┘           ├── ThreadPool / Worker Threads
-                                                                    ├── JSON Parser &amp; State Store
-                                                                    └── Tkinter Live Dashboard UI</code></pre>
+   ├── PC-01 ... PC-19 ── TCP Sockets (JSON) ──&gt; [ SLMS Dashboard Server ]
+                                                     ├── Multi-threaded Listeners
+                                                     ├── JSON Payload Parsing
+                                                     └── Tkinter Live Dashboard UI</code></pre>
         </div>
 
         <div class="modal-section">
           <h4><i class="fa-solid fa-shield-halved text-navy"></i> Technologies Utilized</h4>
           <div class="tech-pills">
-            <span>Python 3</span>
+            <span>Python</span>
             <span>socket</span>
             <span>threading</span>
-            <span>json</span>
-            <span>tkinter</span>
-            <span>TCP/IP LAN</span>
+            <span>JSON</span>
+            <span>Tkinter</span>
           </div>
         </div>
       </div>
@@ -1088,8 +984,8 @@
         <div class="placeholder-alert-box">
           <i class="fa-solid fa-circle-info"></i>
           <div>
-            <strong>Strict Authenticity Policy Maintained:</strong>
-            <p>Per confirmed requirements, personal phone numbers, email addresses, and static PDF files are kept as clearly marked editable placeholders rather than fabricated values.</p>
+            <strong>Editable Placeholders Only:</strong>
+            <p>Personal email, phone number, and resume PDF are kept as clearly marked editable placeholders.</p>
           </div>
         </div>
 
@@ -1097,13 +993,13 @@
           <h4>How to add your actual Resume PDF &amp; Contact info:</h4>
           <ol class="steps-list">
             <li>
-              <strong>Resume PDF:</strong> Save your official resume PDF file as <code>assets/resume.pdf</code> in this folder.
+              <strong>Resume PDF:</strong> Save your resume PDF as <code>assets/resume.pdf</code>.
             </li>
             <li>
-              <strong>Update HTML:</strong> In <code>index.html</code>, replace <code>[YOUR_EMAIL@DOMAIN.COM]</code> with your actual email (e.g. <code>mailto:yourname@gmail.com</code>).
+              <strong>Update Email:</strong> In <code>index.html</code>, replace <code>[YOUR_EMAIL@DOMAIN.COM]</code> with your email address.
             </li>
             <li>
-              <strong>Update Phone:</strong> In <code>index.html</code>, replace <code>[+91-XXXXXXXXXX]</code> with your active contact number.
+              <strong>Update Phone:</strong> In <code>index.html</code>, replace <code>[+91-XXXXXXXXXX]</code> with your phone number.
             </li>
           </ol>
         </div>
@@ -1115,7 +1011,7 @@
             <li><strong>Institution:</strong> Andhra Polytechnic, Kakinada (Diploma in Computer Engg, 3rd Yr)</li>
             <li><strong>Current Score:</strong> 59.33% &bull; SSC Score: 74.8% (CBSE, Sasi EM High School)</li>
             <li><strong>GitHub:</strong> <a href="https://github.com/luckysyam547" target="_blank" rel="noopener noreferrer">github.com/luckysyam547</a></li>
-            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/syampadma-sashank-budithi" target="_blank" rel="noopener noreferrer">syampadma-sashank-budithi</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/syampadma-sashank-budithi-302b31412" target="_blank" rel="noopener noreferrer">syampadma-sashank-budithi-302b31412</a></li>
           </ul>
         </div>
       </div>
@@ -1125,7 +1021,7 @@
     </div>
   </div>
 
-  <!-- Toast Notification Container for Copies & Alerts -->
+  <!-- Toast Notification Container -->
   <div class="toast" id="toastNotification" role="alert" aria-live="assertive" aria-atomic="true">
     <i class="fa-solid fa-check-circle toast-icon"></i>
     <span class="toast-message" id="toastMessage">Copied to clipboard!</span>
