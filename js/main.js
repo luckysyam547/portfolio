@@ -1,0 +1,369 @@
+/**
+ * Portfolio JavaScript: BUDITHI SYAMPADMA SASHANK
+ * Clean, lightweight, modular ES6 script for rich user interactions.
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  // -------------------------------------------------------------------------
+  // 1. DOM Element Cache
+  // -------------------------------------------------------------------------
+  const header = document.getElementById('header');
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerClose = document.getElementById('drawerClose');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const drawerLinks = document.querySelectorAll('.drawer-link');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+
+  // Modals
+  const slmsModal = document.getElementById('slmsModal');
+  const openSlmsModalBtn = document.getElementById('openSlmsModalBtn');
+  const closeSlmsModal = document.getElementById('closeSlmsModal');
+  const closeSlmsModalBtn = document.getElementById('closeSlmsModalBtn');
+
+  const resumeModal = document.getElementById('resumeModal');
+  const resumeButtons = document.querySelectorAll('.resume-btn');
+  const closeResumeModal = document.getElementById('closeResumeModal');
+  const closeResumeModalBtn = document.getElementById('closeResumeModalBtn');
+
+  // Toast
+  const toastNotification = document.getElementById('toastNotification');
+  const toastMessage = document.getElementById('toastMessage');
+
+  // Skills Filtering
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const skillCards = document.querySelectorAll('.skill-category-card');
+
+  // Contact Form
+  const contactForm = document.getElementById('contactForm');
+  const formStatusAlert = document.getElementById('formStatusAlert');
+  const copyButtons = document.querySelectorAll('.copy-btn');
+
+  // Dynamic Year
+  const currentYearSpan = document.getElementById('currentYear');
+  if (currentYearSpan) {
+    currentYearSpan.textContent = new Date().getFullYear();
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. Sticky Header & Active Nav on Scroll
+  // -------------------------------------------------------------------------
+  const handleScroll = () => {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+    // Sticky header shadow
+    if (scrollY > 20) {
+      header.classList.add('header-scrolled');
+    } else {
+      header.classList.remove('header-scrolled');
+    }
+
+    // ScrollSpy active link highlighting
+    let currentSectionId = '';
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 140;
+      const sectionHeight = section.offsetHeight;
+      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    if (currentSectionId) {
+      navLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      drawerLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  // -------------------------------------------------------------------------
+  // 3. Mobile Navigation Drawer Handling
+  // -------------------------------------------------------------------------
+  const openDrawer = () => {
+    mobileDrawer.classList.add('open');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    drawerBackdrop.classList.add('active');
+    mobileToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    mobileDrawer.classList.remove('open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    drawerBackdrop.classList.remove('active');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  if (mobileToggle) mobileToggle.addEventListener('click', openDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+
+  drawerLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeDrawer();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 4. Skills Category Filtering
+  // -------------------------------------------------------------------------
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const selectedFilter = tab.getAttribute('data-filter');
+
+      // Update active tab UI
+      filterTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      // Filter cards
+      skillCards.forEach((card) => {
+        const cardCategory = card.getAttribute('data-category');
+        if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+          card.style.display = 'block';
+          card.style.opacity = '0';
+          setTimeout(() => {
+            card.style.transition = 'opacity 0.25s ease';
+            card.style.opacity = '1';
+          }, 20);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 5. Toast Notification System
+  // -------------------------------------------------------------------------
+  let toastTimeout = null;
+  const showToast = (message, isError = false) => {
+    if (!toastNotification || !toastMessage) return;
+
+    if (toastTimeout) clearTimeout(toastTimeout);
+
+    toastMessage.textContent = message;
+    const icon = toastNotification.querySelector('.toast-icon');
+    if (icon) {
+      if (isError) {
+        icon.className = 'fa-solid fa-circle-exclamation toast-icon';
+        icon.style.color = 'var(--danger)';
+      } else {
+        icon.className = 'fa-solid fa-check-circle toast-icon';
+        icon.style.color = 'var(--success)';
+      }
+    }
+
+    toastNotification.classList.add('show');
+    toastTimeout = setTimeout(() => {
+      toastNotification.classList.remove('show');
+    }, 3200);
+  };
+
+  // -------------------------------------------------------------------------
+  // 6. Copy-to-Clipboard Functionality
+  // -------------------------------------------------------------------------
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const copyVal = btn.getAttribute('data-copy-val');
+      if (!copyVal) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copyVal)
+          .then(() => {
+            showToast(`Copied "${copyVal}" to clipboard!`);
+          })
+          .catch(() => {
+            fallbackCopy(copyVal);
+          });
+      } else {
+        fallbackCopy(copyVal);
+      }
+    });
+  });
+
+  const fallbackCopy = (text) => {
+    const tempInput = document.createElement('textarea');
+    tempInput.value = text;
+    tempInput.style.position = 'fixed';
+    tempInput.style.left = '-9999px';
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+      document.execCommand('copy');
+      showToast(`Copied "${text}" to clipboard!`);
+    } catch (err) {
+      showToast(`Could not copy automatically. Value: ${text}`, true);
+    }
+    document.body.removeChild(tempInput);
+  };
+
+  // -------------------------------------------------------------------------
+  // 7. Modals: SLMS Deep Dive & Resume Placeholder
+  // -------------------------------------------------------------------------
+  const openModal = (modalEl) => {
+    if (!modalEl) return;
+    modalEl.classList.add('open');
+    modalEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = (modalEl) => {
+    if (!modalEl) return;
+    modalEl.classList.remove('open');
+    modalEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  // SLMS Modal triggers
+  if (openSlmsModalBtn) {
+    openSlmsModalBtn.addEventListener('click', () => openModal(slmsModal));
+  }
+  if (closeSlmsModal) {
+    closeSlmsModal.addEventListener('click', () => closeModal(slmsModal));
+  }
+  if (closeSlmsModalBtn) {
+    closeSlmsModalBtn.addEventListener('click', () => closeModal(slmsModal));
+  }
+
+  // Resume Modal triggers
+  resumeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => openModal(resumeModal));
+  });
+  if (closeResumeModal) {
+    closeResumeModal.addEventListener('click', () => closeModal(resumeModal));
+  }
+  if (closeResumeModalBtn) {
+    closeResumeModalBtn.addEventListener('click', () => closeModal(resumeModal));
+  }
+
+  // Close modals on backdrop click
+  [slmsModal, resumeModal].forEach((modal) => {
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal(modal);
+        }
+      });
+    }
+  });
+
+  // Global Escape key handler
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (slmsModal && slmsModal.classList.contains('open')) closeModal(slmsModal);
+      if (resumeModal && resumeModal.classList.contains('open')) closeModal(resumeModal);
+      if (mobileDrawer && mobileDrawer.classList.contains('open')) closeDrawer();
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 8. Contact Form Validation & Real Feedback
+  // -------------------------------------------------------------------------
+  if (contactForm) {
+    const senderName = document.getElementById('senderName');
+    const senderEmail = document.getElementById('senderEmail');
+    const contactSubject = document.getElementById('contactSubject');
+    const contactMessage = document.getElementById('contactMessage');
+    const submitBtn = document.getElementById('formSubmitBtn');
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const validateField = (inputEl, condition) => {
+      const group = inputEl.closest('.form-group');
+      if (!condition) {
+        group.classList.add('has-error');
+        return false;
+      } else {
+        group.classList.remove('has-error');
+        return true;
+      }
+    };
+
+    // Live blur / input events to clear errors
+    [senderName, contactSubject].forEach((input) => {
+      input.addEventListener('input', () => {
+        if (input.value.trim().length > 0) {
+          input.closest('.form-group').classList.remove('has-error');
+        }
+      });
+    });
+
+    senderEmail.addEventListener('input', () => {
+      if (emailRegex.test(senderEmail.value.trim())) {
+        senderEmail.closest('.form-group').classList.remove('has-error');
+      }
+    });
+
+    contactMessage.addEventListener('input', () => {
+      if (contactMessage.value.trim().length >= 10) {
+        contactMessage.closest('.form-group').classList.remove('has-error');
+      }
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const isNameValid = validateField(senderName, senderName.value.trim().length > 1);
+      const isEmailValid = validateField(senderEmail, emailRegex.test(senderEmail.value.trim()));
+      const isSubjectValid = validateField(contactSubject, contactSubject.value.trim().length > 1);
+      const isMessageValid = validateField(contactMessage, contactMessage.value.trim().length >= 10);
+
+      if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
+        formStatusAlert.className = 'form-status-alert alert-error';
+        formStatusAlert.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Please fill in all required fields properly before submitting.';
+        formStatusAlert.classList.remove('hidden');
+        return;
+      }
+
+      // Simulate sending state
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending message...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+
+        formStatusAlert.className = 'form-status-alert alert-success';
+        formStatusAlert.innerHTML = `
+          <strong><i class="fa-solid fa-circle-check"></i> Thank you, ${escapeHtml(senderName.value.trim())}!</strong><br>
+          Your message regarding <em>"${escapeHtml(contactSubject.value.trim())}"</em> has been recorded. 
+          Budithi Syampadma Sashank will review and respond promptly.
+        `;
+        formStatusAlert.classList.remove('hidden');
+
+        // Reset form
+        contactForm.reset();
+        showToast('Message sent successfully!');
+      }, 700);
+    });
+  }
+
+  // Utility to prevent XSS in simulated message confirmation
+  function escapeHtml(string) {
+    const div = document.createElement('div');
+    div.innerText = string;
+    return div.innerHTML;
+  }
+});

@@ -1,0 +1,20 @@
+RESUME PLACEHOLDER INSTRUCTIONS FOR BUDITHI SYAMPADMA SASHANK
+==============================================================
+
+To attach your real resume to this portfolio website:
+
+1. Save your completed resume as a PDF file named "resume.pdf".
+2. Place it right in this directory:
+   assets/resume.pdf
+3. In `index.html`, find the resume buttons:
+   Change:
+     class="btn ... resume-btn"
+   To a direct download link:
+     <a href="assets/resume.pdf" download="Budithi_Syampadma_Sashank_Resume.pdf" class="btn btn-outline">
+       <i class="fa-regular fa-file-pdf"></i> Download Resume
+     </a>
+
+Contact Placeholders:
+---------------------
+- Email: Open `index.html` and search for `[YOUR_EMAIL@DOMAIN.COM]`. Replace it with your actual email address (e.g. `sashank@example.com`).
+- Phone: Open `index.html` and search for `[+91-XXXXXXXXXX]`. Replace it with your actual phone number.
