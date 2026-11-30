@@ -368,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const isNameValid = validateField(senderName, senderName.value.trim().length > 1);
@@ -383,27 +383,57 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Simulate sending state
+      const nameVal = senderName.value.trim();
+      const emailVal = senderEmail.value.trim();
+      const subjectVal = contactSubject.value.trim();
+      const messageVal = contactMessage.value.trim();
+
       const originalBtnText = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending message...';
 
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnText;
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/syam.lucky547@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            _subject: `Portfolio Inquiry: ${subjectVal}`,
+            message: messageVal,
+            _template: 'table'
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+          throw new Error(result.message || 'Unable to send message right now.');
+        }
 
         formStatusAlert.className = 'form-status-alert alert-success';
         formStatusAlert.innerHTML = `
-          <strong><i class="fa-solid fa-circle-check"></i> Thank you, ${escapeHtml(senderName.value.trim())}!</strong><br>
-          Your message regarding <em>"${escapeHtml(contactSubject.value.trim())}"</em> has been recorded. 
-          Budithi Syampadma Sashank will review and respond promptly.
+          <strong><i class="fa-solid fa-circle-check"></i> Thank you, ${escapeHtml(nameVal)}!</strong><br>
+          Your message regarding <em>"${escapeHtml(subjectVal)}"</em> has been sent to Budithi Syampadma Sashank.
         `;
         formStatusAlert.classList.remove('hidden');
 
-        // Reset form
         contactForm.reset();
         showToast('Message sent successfully!');
-      }, 700);
+      } catch (err) {
+        formStatusAlert.className = 'form-status-alert alert-error';
+        formStatusAlert.innerHTML = `
+          <i class="fa-solid fa-triangle-exclamation"></i> Could not send message right now (${escapeHtml(err.message)}). Please try again or email directly.
+        `;
+        formStatusAlert.classList.remove('hidden');
+        showToast('Failed to send message.', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
     });
   }
 
