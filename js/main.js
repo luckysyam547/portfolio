@@ -219,6 +219,53 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // -------------------------------------------------------------------------
+  // 6b. Click-and-Hold Eye Icon to Reveal Contact Details
+  // -------------------------------------------------------------------------
+  const revealHoldButtons = document.querySelectorAll('.reveal-hold-btn');
+  revealHoldButtons.forEach((btn) => {
+    const targetId = btn.getAttribute('data-target');
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+    if (!targetEl) return;
+
+    const icon = btn.querySelector('i');
+
+    const showContact = (e) => {
+      if (e.type === 'touchstart') e.preventDefault();
+      targetEl.textContent = targetEl.getAttribute('data-real') || '';
+      targetEl.classList.add('is-revealed');
+      btn.classList.add('revealing');
+      if (icon) icon.className = 'fa-regular fa-eye-slash';
+    };
+
+    const hideContact = () => {
+      targetEl.textContent = targetEl.getAttribute('data-masked') || '';
+      targetEl.classList.remove('is-revealed');
+      btn.classList.remove('revealing');
+      if (icon) icon.className = 'fa-regular fa-eye';
+    };
+
+    btn.addEventListener('mousedown', showContact);
+    btn.addEventListener('touchstart', showContact, { passive: false });
+    btn.addEventListener('mouseup', hideContact);
+    btn.addEventListener('mouseleave', hideContact);
+    btn.addEventListener('touchend', hideContact);
+    btn.addEventListener('touchcancel', hideContact);
+    btn.addEventListener('blur', hideContact);
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        showContact(e);
+      }
+    });
+    btn.addEventListener('keyup', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        hideContact();
+      }
+    });
+  });
+
+  // -------------------------------------------------------------------------
   // 7. Modals: SLMS Deep Dive & Resume Placeholder
   // -------------------------------------------------------------------------
   const openModal = (modalEl) => {

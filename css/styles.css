@@ -1907,3 +1907,25 @@ button, input, textarea {
   flex-wrap: wrap;
   gap: 0.85rem;
 }
+
+.reveal-hold-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.reveal-hold-btn.revealing {
+  background: var(--blue-600);
+  color: #FFFFFF;
+  border-color: var(--blue-600);
+}
+
+.masked-contact {
+  letter-spacing: 0.04em;
+  transition: color 0.15s ease;
+}
+
+.masked-contact.is-revealed {
+  color: var(--blue-600);
+  letter-spacing: 0;
+}
