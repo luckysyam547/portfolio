@@ -285,17 +285,36 @@
     }
 
     @media (max-width: 768px) {
+      body {
+        padding: 1rem 0.65rem;
+      }
       .resume-hero {
         grid-template-columns: 1fr;
       }
       .resume-hero-left-bg {
-        clip-path: polygon(0 0, 100% 0, 100% 54%, 0 60%);
+        display: none;
+      }
+      .resume-hero-left {
+        background: var(--left-bg);
+        padding: 1.75rem 1.35rem 2.25rem 1.35rem;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      }
+      .resume-name {
+        font-size: 1.35rem;
+      }
+      .resume-hero-right {
+        padding: 1.25rem 1.35rem 1.75rem 1.35rem;
       }
       .two-col-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
       }
       .resume-body {
-        padding: 1.5rem;
+        padding: 1.35rem;
+      }
+      .toolbar-btn {
+        flex: 1;
+        justify-content: center;
       }
     }
 
