@@ -8,160 +8,67 @@
       <stop offset="0%" stop-color="#1E3A8A" />
       <stop offset="100%" stop-color="#2563EB" />
     </linearGradient>
-    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B" />
-      <stop offset="100%" stop-color="#0F172A" />
-    </linearGradient>
-    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
-    </filter>
   </defs>
 
-  <!-- Background Base Window -->
+  <!-- Window Frame -->
   <rect x="0" y="0" width="800" height="450" rx="16" fill="url(#bg)"/>
-  
-  <!-- Window Header Bar (Tkinter GUI Mockup) -->
   <rect x="0" y="0" width="800" height="42" rx="16" fill="url(#headerGrad)"/>
   <rect x="0" y="24" width="800" height="18" fill="url(#headerGrad)"/>
-  
-  <!-- Window Control Buttons -->
+
   <circle cx="24" cy="21" r="6" fill="#EF4444"/>
   <circle cx="44" cy="21" r="6" fill="#F59E0B"/>
   <circle cx="64" cy="21" r="6" fill="#10B981"/>
-  
-  <text x="400" y="26" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">
-    SLMS — LAN Monitoring &amp; Administration Dashboard (19 Active Nodes)
+
+  <text x="400" y="26" font-family="'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">
+    SLMS — Smart Lab Management System (Tauri v2 + FastAPI :18080 + Client Agent)
   </text>
 
   <!-- Top Metrics Bar -->
-  <rect x="25" y="60" width="170" height="70" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="40" y="85" font-family="sans-serif" font-size="12" fill="#94A3B8">LAN Status</text>
-  <circle cx="155" cy="80" r="5" fill="#10B981"/>
-  <text x="40" y="115" font-family="sans-serif" font-size="18" font-weight="bold" fill="#38BDF8">Socket ONLINE</text>
+  <rect x="25" y="60" width="175" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="84" font-family="sans-serif" font-size="11.5" fill="#94A3B8">Host Service</text>
+  <circle cx="178" cy="79" r="5" fill="#10B981"/>
+  <text x="40" y="112" font-family="sans-serif" font-size="16" font-weight="bold" fill="#38BDF8">FastAPI :18080</text>
 
-  <rect x="215" y="60" width="170" height="70" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="230" y="85" font-family="sans-serif" font-size="12" fill="#94A3B8">Monitored Computers</text>
-  <text x="230" y="116" font-family="sans-serif" font-size="20" font-weight="bold" fill="#F8FAFC">19 / 19 Live</text>
+  <rect x="215" y="60" width="175" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="230" y="84" font-family="sans-serif" font-size="11.5" fill="#94A3B8">Desktop App</text>
+  <text x="230" y="112" font-family="sans-serif" font-size="16" font-weight="bold" fill="#F8FAFC">Tauri v2 + React 19</text>
 
-  <rect x="405" y="60" width="170" height="70" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="420" y="85" font-family="sans-serif" font-size="12" fill="#94A3B8">Threading Queue</text>
-  <text x="420" y="116" font-family="sans-serif" font-size="18" font-weight="bold" fill="#A855F7">Async Polling</text>
+  <rect x="405" y="60" width="175" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="420" y="84" font-family="sans-serif" font-size="11.5" fill="#94A3B8">Storage &amp; Auth</text>
+  <text x="420" y="112" font-family="sans-serif" font-size="16" font-weight="bold" fill="#A855F7">SQLite WAL + DPAPI</text>
 
-  <rect x="595" y="60" width="180" height="70" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="610" y="85" font-family="sans-serif" font-size="12" fill="#94A3B8">Protocol Payload</text>
-  <text x="610" y="116" font-family="sans-serif" font-size="18" font-weight="bold" fill="#F59E0B">JSON Encoders</text>
+  <rect x="595" y="60" width="180" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="610" y="84" font-family="sans-serif" font-size="11.5" fill="#94A3B8">Telemetry Interval</text>
+  <text x="610" y="112" font-family="sans-serif" font-size="16" font-weight="bold" fill="#F59E0B">5s Live WebSocket</text>
 
-  <!-- Node Grid (Representing the 19 computers) -->
-  <g id="nodeGrid" transform="translate(25, 150)">
-    <!-- Node cards loop simulation -->
-    <!-- Row 1 (Nodes 1-7) -->
-    <rect x="0" y="0" width="98" height="60" rx="8" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
-    <text x="10" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-01 [SRV]</text>
-    <text x="10" y="45" font-family="monospace" font-size="10" fill="#38BDF8">192.168.1.101</text>
-    <circle cx="86" cy="18" r="4" fill="#10B981"/>
+  <!-- Architecture Layers -->
+  <!-- Host Layer -->
+  <rect x="25" y="148" width="365" height="205" rx="12" fill="#0B1220" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="45" y="176" font-family="sans-serif" font-size="13" font-weight="700" fill="#60A5FA">SLMS HOST COMPUTER (Teacher / Admin)</text>
 
-    <rect x="110" y="0" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="120" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-02</text>
-    <text x="120" y="45" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.102</text>
-    <circle cx="196" cy="18" r="4" fill="#10B981"/>
+  <rect x="45" y="192" width="325" height="64" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="60" y="215" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Session 1: Tauri v2 Native Desktop (~25–40 MB)</text>
+  <text x="60" y="236" font-family="monospace" font-size="10.5" fill="#94A3B8">React 19 + Vite | System Tray | Toast Alerts</text>
 
-    <rect x="220" y="0" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="230" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-03</text>
-    <text x="230" y="45" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.103</text>
-    <circle cx="306" cy="18" r="4" fill="#10B981"/>
+  <rect x="45" y="270" width="325" height="64" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="60" y="293" font-family="sans-serif" font-size="12" font-weight="700" fill="#38BDF8">Session 0: FastAPI + Uvicorn Service (:18080)</text>
+  <text x="60" y="314" font-family="monospace" font-size="10.5" fill="#94A3B8">SQLite WAL | JWT Auth | SCM Auto-Recovery</text>
 
-    <rect x="330" y="0" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="340" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-04</text>
-    <text x="340" y="45" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.104</text>
-    <circle cx="416" cy="18" r="4" fill="#10B981"/>
+  <!-- Client Layer -->
+  <rect x="410" y="148" width="365" height="205" rx="12" fill="#0B1220" stroke="#10B981" stroke-width="1.5"/>
+  <text x="430" y="176" font-family="sans-serif" font-size="13" font-weight="700" fill="#34D399">STUDENT WORKSTATIONS (1 to 100+ Lab PCs)</text>
 
-    <rect x="440" y="0" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="450" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-05</text>
-    <text x="450" y="45" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.105</text>
-    <circle cx="526" cy="18" r="4" fill="#10B981"/>
+  <rect x="430" y="192" width="325" height="64" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="445" y="215" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Session 0: SLMS Client Agent Service</text>
+  <text x="445" y="236" font-family="monospace" font-size="10.5" fill="#94A3B8">CPU/RAM/Disk Probes | SQLite Outbox | DPAPI</text>
 
-    <rect x="550" y="0" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="560" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-06</text>
-    <text x="560" y="45" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.106</text>
-    <circle cx="636" cy="18" r="4" fill="#10B981"/>
+  <rect x="430" y="270" width="325" height="64" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="445" y="293" font-family="sans-serif" font-size="12" font-weight="700" fill="#F59E0B">Session 1+: SLMS Desktop Notifier</text>
+  <text x="445" y="314" font-family="monospace" font-size="10.5" fill="#94A3B8">Broadcast Announcements | Exam Timers</text>
 
-    <rect x="660" y="0" width="90" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="670" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-07</text>
-    <text x="670" y="45" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.107</text>
-    <circle cx="738" cy="18" r="4" fill="#10B981"/>
-
-    <!-- Row 2 (Nodes 8-14) -->
-    <rect x="0" y="70" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="10" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-08</text>
-    <text x="10" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.108</text>
-    <circle cx="86" cy="88" r="4" fill="#10B981"/>
-
-    <rect x="110" y="70" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="120" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-09</text>
-    <text x="120" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.109</text>
-    <circle cx="196" cy="88" r="4" fill="#10B981"/>
-
-    <rect x="220" y="70" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="230" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-10</text>
-    <text x="230" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.110</text>
-    <circle cx="306" cy="88" r="4" fill="#10B981"/>
-
-    <rect x="330" y="70" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="340" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-11</text>
-    <text x="340" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.111</text>
-    <circle cx="416" cy="88" r="4" fill="#10B981"/>
-
-    <rect x="440" y="70" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="450" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-12</text>
-    <text x="450" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.112</text>
-    <circle cx="526" cy="88" r="4" fill="#10B981"/>
-
-    <rect x="550" y="70" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="560" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-13</text>
-    <text x="560" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.113</text>
-    <circle cx="636" cy="88" r="4" fill="#10B981"/>
-
-    <rect x="660" y="70" width="90" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="670" y="94" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-14</text>
-    <text x="670" y="115" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.114</text>
-    <circle cx="738" cy="88" r="4" fill="#10B981"/>
-
-    <!-- Row 3 (Nodes 15-19 + Status Console) -->
-    <rect x="0" y="140" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="10" y="164" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-15</text>
-    <text x="10" y="185" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.115</text>
-    <circle cx="86" cy="158" r="4" fill="#10B981"/>
-
-    <rect x="110" y="140" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="120" y="164" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-16</text>
-    <text x="120" y="185" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.116</text>
-    <circle cx="196" cy="158" r="4" fill="#10B981"/>
-
-    <rect x="220" y="140" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="230" y="164" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-17</text>
-    <text x="230" y="185" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.117</text>
-    <circle cx="306" cy="158" r="4" fill="#10B981"/>
-
-    <rect x="330" y="140" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="340" y="164" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-18</text>
-    <text x="340" y="185" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.118</text>
-    <circle cx="416" cy="158" r="4" fill="#10B981"/>
-
-    <rect x="440" y="140" width="98" height="60" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-    <text x="450" y="164" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E2E8F0">PC-19</text>
-    <text x="450" y="185" font-family="monospace" font-size="10" fill="#94A3B8">192.168.1.119</text>
-    <circle cx="526" cy="158" r="4" fill="#10B981"/>
-
-    <!-- Live Log Console Box (Replacing empty space of row 3) -->
-    <rect x="550" y="140" width="200" height="60" rx="8" fill="#0A0F1D" stroke="#2563EB" stroke-width="1"/>
-    <text x="560" y="157" font-family="monospace" font-size="9" fill="#10B981">&gt; [INFO] Socket server listening: 5000</text>
-    <text x="560" y="172" font-family="monospace" font-size="9" fill="#38BDF8">&gt; [THREAD] Thread-19 active heartbeat</text>
-    <text x="560" y="187" font-family="monospace" font-size="9" fill="#94A3B8">&gt; [JSON] Telemetry synced: 19/19 OK</text>
-  </g>
-
-  <!-- Bottom Command / Protocol Bar -->
-  <rect x="25" y="375" width="750" height="50" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-  <text x="45" y="405" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">
-    Architecture: Client-Server Architecture | Multi-threaded Daemon Workers | Raw TCP Sockets | Structured JSON Framing
+  <!-- Bottom Deployment & Testing Bar -->
+  <rect x="25" y="372" width="750" height="52" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="400" y="403" font-family="'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">
+    Verified Stack: Python 3.13+ | FastAPI | Tauri v2 | React 19 | SQLite WAL | DPAPI | Pytest &amp; Vitest | Inno Setup Installers
   </text>
 </svg>

@@ -514,63 +514,66 @@
 
           <div class="project-grid">
             <div class="project-media">
-              <img src="assets/slms-preview.svg" alt="SLMS LAN Monitoring Dashboard architecture and GUI preview" class="project-preview-img" width="800" height="450">
+              <img src="assets/slms-preview.svg" alt="Smart Lab Management System (SLMS) architecture and live telemetry dashboard preview" class="project-preview-img" width="800" height="450">
               <div class="project-media-caption">
-                <span><i class="fa-solid fa-diagram-project"></i> Architecture Overview: 19-Node Monitored LAN Environment</span>
+                <span><i class="fa-solid fa-diagram-project"></i> Architecture: FastAPI (:18080) &bull; Tauri v2 + React 19 &bull; Python Client Agent</span>
               </div>
             </div>
 
             <div class="project-info">
               <div class="project-title-row">
                 <h3 class="project-name">SLMS</h3>
-                <span class="project-subtitle-tag">Python LAN Monitoring &amp; Administration Dashboard</span>
+                <span class="project-subtitle-tag">Smart Lab Management System &mdash; Telemetry, Admin &amp; Notification Platform</span>
               </div>
 
               <p class="project-desc">
-                <strong>SLMS</strong> is a custom-engineered Python-based Local Area Network (LAN) monitoring and administration
-                dashboard built to monitor <strong>19 computers</strong> simultaneously.
-                Designed for practical network administration, SLMS provides real-time node connectivity verification,
-                centralized state tracking, and asynchronous diagnostics.
+                <strong>SLMS</strong> is an enterprise-grade laboratory orchestration, real-time hardware telemetry monitoring,
+                remote administration, and notification platform built for academic and institutional computer labs (1 to 100+ PCs).
+                It combines a <strong>FastAPI Windows Service</strong> on port <code>18080</code>, a lightweight
+                <strong>Tauri v2 + React 19</strong> native desktop dashboard (~25&ndash;40 MB RAM), and a
+                <strong>Python Client Agent</strong> with DPAPI cryptography and durable SQLite telemetry buffering.
               </p>
 
               <div class="project-highlights">
                 <div class="feat-box">
-                  <div class="feat-icon"><i class="fa-solid fa-network-wired"></i></div>
+                  <div class="feat-icon"><i class="fa-solid fa-server"></i></div>
                   <div>
-                    <strong>TCP Socket Communications</strong>
-                    <p>Direct low-level socket protocol for bidirectional heartbeat and command messaging.</p>
-                  </div>
-                </div>
-                <div class="feat-box">
-                  <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
-                  <div>
-                    <strong>Multi-Threading Engine</strong>
-                    <p>Dedicated worker threads per client preventing GUI freezing and ensuring responsive telemetry.</p>
-                  </div>
-                </div>
-                <div class="feat-box">
-                  <div class="feat-icon"><i class="fa-solid fa-file-code"></i></div>
-                  <div>
-                    <strong>JSON Data Serialization</strong>
-                    <p>Standardized JSON framing for parsing machine status, packet payloads, and error logs.</p>
+                    <strong>FastAPI + SQLite WAL Service</strong>
+                    <p>Session 0 Windows Service on port 18080 with JWT auth, metric ingestion &amp; WebSockets.</p>
                   </div>
                 </div>
                 <div class="feat-box">
                   <div class="feat-icon"><i class="fa-solid fa-desktop"></i></div>
                   <div>
-                    <strong>Tkinter Administrative GUI</strong>
-                    <p>Interactive dashboard providing real-time visual statuses of all 19 nodes at a glance.</p>
+                    <strong>Tauri v2 + React 19 Dashboard</strong>
+                    <p>Native desktop UI (~25&ndash;40 MB RAM) with System Tray &amp; Windows toast alerts.</p>
+                  </div>
+                </div>
+                <div class="feat-box">
+                  <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div>
+                    <strong>Client Agent &amp; DPAPI Vault</strong>
+                    <p>Non-blocking 5s CPU/RAM/Disk probing, durable SQLite Outbox &amp; DPAPI encryption.</p>
+                  </div>
+                </div>
+                <div class="feat-box">
+                  <div class="feat-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+                  <div>
+                    <strong>Pytest, Vitest &amp; Installers</strong>
+                    <p>Automated test suites plus Inno Setup silent Windows installers for host &amp; clients.</p>
                   </div>
                 </div>
               </div>
 
               <div class="project-tech-tags">
-                <span class="tech-tag"><i class="fa-brands fa-python"></i> Python</span>
-                <span class="tech-tag"><i class="fa-solid fa-plug"></i> socket</span>
-                <span class="tech-tag"><i class="fa-solid fa-arrows-split-up-and-left"></i> threading</span>
-                <span class="tech-tag"><i class="fa-solid fa-brackets-curly"></i> JSON</span>
-                <span class="tech-tag"><i class="fa-solid fa-window-maximize"></i> Tkinter</span>
-                <span class="tech-tag"><i class="fa-solid fa-network-wired"></i> 19 Computers</span>
+                <span class="tech-tag"><i class="fa-brands fa-python"></i> Python 3.13+</span>
+                <span class="tech-tag"><i class="fa-solid fa-bolt"></i> FastAPI</span>
+                <span class="tech-tag"><i class="fa-solid fa-window-maximize"></i> Tauri v2</span>
+                <span class="tech-tag"><i class="fa-brands fa-react"></i> React 19 + Vite</span>
+                <span class="tech-tag"><i class="fa-solid fa-database"></i> SQLite (WAL)</span>
+                <span class="tech-tag"><i class="fa-solid fa-plug"></i> WebSockets</span>
+                <span class="tech-tag"><i class="fa-solid fa-lock"></i> DPAPI</span>
+                <span class="tech-tag"><i class="fa-solid fa-flask"></i> Pytest / Vitest</span>
               </div>
 
               <div class="project-actions">
@@ -910,8 +913,9 @@
         <div class="modal-section">
           <h4><i class="fa-solid fa-circle-nodes text-navy"></i> System Objectives</h4>
           <p>
-            <strong>SLMS</strong> is a Python-based LAN monitoring and administration dashboard engineered to monitor <strong>19 connected computers</strong>
-            simultaneously in a local area network.
+            <strong>Smart Lab Management System (SLMS)</strong> is a production-architected laboratory orchestration,
+            real-time hardware telemetry, remote administration, and broadcast notification platform supporting 1 to 100+
+            Windows workstations on a local network.
           </p>
         </div>
 
@@ -919,41 +923,50 @@
           <h4><i class="fa-solid fa-cubes text-navy"></i> Core Engineering Highlights</h4>
           <div class="modal-specs-grid">
             <div class="spec-card">
-              <strong>Socket Layer:</strong>
-              <p>TCP/IP socket connections establish reliable bi-directional communication between the dashboard server and client nodes.</p>
+              <strong>Host Service (Session 0):</strong>
+              <p>FastAPI + Uvicorn + SQLite (WAL mode) Windows Service on port <code>18080</code> with JWT auth and SCM auto-recovery.</p>
             </div>
             <div class="spec-card">
-              <strong>Multi-Threading Engine:</strong>
-              <p>Python's <code>threading</code> module handles concurrent client telemetry without blocking the GUI.</p>
+              <strong>Desktop Dashboard (Session 1):</strong>
+              <p>Tauri v2 + React 19 + Vite app (~25&ndash;40 MB RAM) with live WebSocket matrix grid, System Tray &amp; toast alerts.</p>
             </div>
             <div class="spec-card">
-              <strong>Structured Framing:</strong>
-              <p>Node status payloads and commands are exchanged using structured <code>JSON</code> messages.</p>
+              <strong>Client Agent &amp; Notifier:</strong>
+              <p>Probes CPU, RAM, Disk, and Processes every 5s with a durable SQLite Outbox and DPAPI encrypted credential vault.</p>
             </div>
             <div class="spec-card">
-              <strong>Tkinter Administration GUI:</strong>
-              <p>Desktop interface displaying live status across all 19 monitored computers.</p>
+              <strong>Testing &amp; Installers:</strong>
+              <p>Automated <code>pytest</code> &amp; <code>Vitest</code> suites plus Inno Setup installers (<code>SLMS_Host_Setup.exe</code> &amp; <code>SLMS_Client_Agent_Setup.exe</code>).</p>
             </div>
           </div>
         </div>
 
         <div class="modal-section">
           <h4><i class="fa-solid fa-code text-navy"></i> Architecture Flow</h4>
-          <pre class="code-preview"><code>[ 19 LAN Client PCs ]
-   ├── PC-01 ... PC-19 ── TCP Sockets (JSON) ──&gt; [ SLMS Dashboard Server ]
-                                                     ├── Multi-threaded Listeners
-                                                     ├── JSON Payload Parsing
-                                                     └── Tkinter Live Dashboard UI</code></pre>
+          <pre class="code-preview"><code>[ STUDENT WORKSTATIONS (1 to 100+ Lab PCs) ]
+   ├── SLMS Client Agent (Session 0 Service) ──&gt; CPU/RAM/Disk + SQLite Outbox + DPAPI
+   └── SLMS Notifier (Session 1 Desktop)     ──&gt; Announcements &amp; Exam Timers
+             │
+             ▼  LAN Port 18080 (HTTP / WSS)
+[ SLMS HOST COMPUTER ]
+   ├── FastAPI Host Service (Session 0, SQLite WAL, JWT Auth)
+   └── Tauri v2 + React 19 Desktop Dashboard (ws://127.0.0.1:18080/ws/dashboard)</code></pre>
         </div>
 
         <div class="modal-section">
           <h4><i class="fa-solid fa-shield-halved text-navy"></i> Technologies Utilized</h4>
           <div class="tech-pills">
-            <span>Python</span>
-            <span>socket</span>
-            <span>threading</span>
-            <span>JSON</span>
-            <span>Tkinter</span>
+            <span>Python 3.13+</span>
+            <span>FastAPI</span>
+            <span>Tauri v2</span>
+            <span>React 19</span>
+            <span>Vite</span>
+            <span>SQLite (WAL)</span>
+            <span>SQLAlchemy</span>
+            <span>WebSockets</span>
+            <span>DPAPI</span>
+            <span>Pytest / Vitest</span>
+            <span>Inno Setup</span>
           </div>
         </div>
       </div>
@@ -1013,7 +1026,7 @@
           </ul>
         </div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer"> 
         <button type="button" class="btn btn-primary" id="closeResumeModalBtn">Understood</button>
       </div>
     </div>
