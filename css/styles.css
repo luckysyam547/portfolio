@@ -855,10 +855,26 @@ button, input, textarea {
 }
 
 .skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 1.5rem;
-  align-items: start;
+  column-count: 3;
+  column-gap: 1.5rem;
+}
+
+.skills-grid.is-filtered {
+  column-count: 1;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .skills-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-grid {
+    column-count: 1;
+  }
 }
 
 .ai-chip-list {
@@ -890,6 +906,10 @@ button, input, textarea {
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-sm);
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 

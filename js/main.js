@@ -146,11 +146,17 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
 
+      // Toggle single-column centered layout when filtered
+      const skillsGrid = document.getElementById('skillsGrid');
+      if (skillsGrid) {
+        skillsGrid.classList.toggle('is-filtered', selectedFilter !== 'all');
+      }
+
       // Filter cards
       skillCards.forEach((card) => {
         const cardCategory = card.getAttribute('data-category');
         if (selectedFilter === 'all' || cardCategory === selectedFilter) {
-          card.style.display = 'block';
+          card.style.display = 'inline-block';
           card.style.opacity = '0';
           setTimeout(() => {
             card.style.transition = 'opacity 0.25s ease';
