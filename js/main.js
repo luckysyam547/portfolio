@@ -29,6 +29,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeResumeModal = document.getElementById('closeResumeModal');
   const closeResumeModalBtn = document.getElementById('closeResumeModalBtn');
 
+  const certModal = document.getElementById('certModal');
+  const certOpenButtons = document.querySelectorAll('.cert-open-btn');
+  const closeCertModal = document.getElementById('closeCertModal');
+  const closeCertModalBtn = document.getElementById('closeCertModalBtn');
+  const certModalTitle = document.getElementById('certModalTitle');
+  const certModalIssuer = document.getElementById('certModalIssuer');
+  const certModalDateBadge = document.getElementById('certModalDateBadge');
+  const certModalImg = document.getElementById('certModalImg');
+  const certModalVerifyBtn = document.getElementById('certModalVerifyBtn');
+
   // Toast
   const toastNotification = document.getElementById('toastNotification');
   const toastMessage = document.getElementById('toastMessage');
@@ -304,8 +314,42 @@ document.addEventListener('DOMContentLoaded', () => {
     closeResumeModalBtn.addEventListener('click', () => closeModal(resumeModal));
   }
 
+  // Certificate Lightbox Modal triggers (Open in same window)
+  certOpenButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!certModal) return;
+      const imgSrc = btn.getAttribute('data-cert-img') || '';
+      const title = btn.getAttribute('data-cert-title') || 'Certificate';
+      const issuer = btn.getAttribute('data-cert-issuer') || '';
+      const date = btn.getAttribute('data-cert-date') || '';
+      const verifyUrl = btn.getAttribute('data-cert-verify') || '';
+
+      if (certModalTitle) certModalTitle.textContent = title;
+      if (certModalIssuer) certModalIssuer.textContent = issuer;
+      if (certModalDateBadge) {
+        certModalDateBadge.innerHTML = `<i class="fa-solid fa-certificate"></i> ${date || 'Verified Certificate'}`;
+      }
+      if (certModalImg) {
+        certModalImg.src = imgSrc;
+        certModalImg.alt = `${title} Preview`;
+      }
+      if (certModalVerifyBtn) {
+        if (verifyUrl) {
+          certModalVerifyBtn.href = verifyUrl;
+          certModalVerifyBtn.classList.remove('hidden');
+        } else {
+          certModalVerifyBtn.classList.add('hidden');
+        }
+      }
+      openModal(certModal);
+    });
+  });
+
+  if (closeCertModal) closeCertModal.addEventListener('click', () => closeModal(certModal));
+  if (closeCertModalBtn) closeCertModalBtn.addEventListener('click', () => closeModal(certModal));
+
   // Close modals on backdrop click
-  [slmsModal, resumeModal].forEach((modal) => {
+  [slmsModal, resumeModal, certModal].forEach((modal) => {
     if (modal) {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
@@ -320,6 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       if (slmsModal && slmsModal.classList.contains('open')) closeModal(slmsModal);
       if (resumeModal && resumeModal.classList.contains('open')) closeModal(resumeModal);
+      if (certModal && certModal.classList.contains('open')) closeModal(certModal);
       if (mobileDrawer && mobileDrawer.classList.contains('open')) closeDrawer();
     }
   });
