@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. Scroll Reveal Animations (IntersectionObserver)
   // -------------------------------------------------------------------------
   const revealTargets = document.querySelectorAll(
-    '.section-header, .about-story, .info-card, .skill-category-card, .featured-project-card, .timeline-card, .workshop-card, .contact-card, .form-card, .thanks-frame'
+    '.section-header, .about-story, .info-card, .skill-category-card, .featured-project-card, .timeline-card, .workshop-card, .cert-compact-card, .contact-card, .form-card, .thanks-frame'
   );
 
   if ('IntersectionObserver' in window && revealTargets.length > 0) {
