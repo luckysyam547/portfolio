@@ -857,7 +857,31 @@ button, input, textarea {
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 1.75rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.ai-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.ai-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.ai-chip-primary {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+  color: var(--blue-600);
 }
 
 .skill-category-card {
