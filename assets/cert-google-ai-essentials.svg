@@ -67,7 +67,7 @@
   <text x="600" y="201" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#475569">Career Certificates</text>
 
   <!-- Verification Footer -->
-  <text x="230" y="458" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">Authorized by Google &bull; Delivered via Coursera</text>
+  <text x="230" y="458" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">Authorized by Google &#8226; Delivered via Coursera</text>
   <text x="545" y="445" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">Verify this certificate at:</text>
   <text x="545" y="463" font-family="monospace" font-size="10.5" font-weight="700" fill="#2563EB">coursera.org/verify/specialization/MBP1H8NLE9MC</text>
 </svg>

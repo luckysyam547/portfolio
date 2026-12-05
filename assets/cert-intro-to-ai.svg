@@ -25,7 +25,7 @@
   <!-- Signature -->
   <text x="65" y="382" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#0F172A">Amanda Brophy</text>
   <line x1="65" y1="392" x2="295" y2="392" stroke="#94A3B8" stroke-width="1"/>
-  <text x="65" y="410" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Amanda Brophy &bull; Global Director of Google Career Certificates</text>
+  <text x="65" y="410" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Amanda Brophy &#8226; Global Director of Google Career Certificates</text>
 
   <!-- Right Coursera Ribbon Banner -->
   <polygon points="560,16 740,16 740,360 650,395 560,360" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
