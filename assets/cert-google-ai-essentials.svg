@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="leftPanel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Certificate Sheet -->
+  <rect x="0" y="0" width="800" height="500" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Left Coursera Sidebar -->
+  <rect x="0" y="0" width="190" height="500" rx="12" fill="url(#leftPanel)"/>
+  <rect x="175" y="0" width="15" height="500" fill="url(#leftPanel)"/>
+
+  <!-- Coursera Seal -->
+  <circle cx="95" cy="95" r="56" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <circle cx="95" cy="95" r="48" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="95" y="100" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#0F172A" text-anchor="middle">coursera</text>
+  <text x="95" y="62" font-family="sans-serif" font-size="7" font-weight="700" fill="#475569" text-anchor="middle" letter-spacing="1">SPECIALIZATION</text>
+
+  <!-- 5 Courses Ribbon -->
+  <rect x="0" y="172" width="190" height="32" fill="url(#ribbonGrad)"/>
+  <text x="95" y="193" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5 Courses</text>
+
+  <!-- Course List in Sidebar -->
+  <text x="20" y="242" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">1. Introduction to AI</text>
+  <text x="20" y="270" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">2. Maximize Productivity</text>
+  <text x="20" y="284" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">    With AI Tools</text>
+  <text x="20" y="314" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">3. Discover the Art</text>
+  <text x="20" y="328" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">    of Prompting</text>
+  <text x="20" y="358" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">4. Use AI Responsibly</text>
+  <text x="20" y="388" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">5. Stay Ahead of the</text>
+  <text x="20" y="402" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">    AI Curve</text>
+
+  <!-- Subtle Guilloche Watermark Pattern -->
+  <circle cx="640" cy="340" r="145" fill="none" stroke="#DBEAFE" stroke-width="1.5"/>
+  <circle cx="640" cy="340" r="120" fill="none" stroke="#DBEAFE" stroke-width="1.2"/>
+  <circle cx="640" cy="340" r="95" fill="none" stroke="#DBEAFE" stroke-width="1"/>
+  <circle cx="640" cy="340" r="70" fill="none" stroke="#DBEAFE" stroke-width="1"/>
+
+  <!-- Google G Badge -->
+  <rect x="230" y="36" width="84" height="84" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="272" y="96" font-family="'Segoe UI', sans-serif" font-size="52" font-weight="800" fill="#2563EB" text-anchor="middle">G</text>
+
+  <!-- Date & Recipient -->
+  <text x="230" y="160" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#475569">Nov 30, 2026</text>
+  <text x="230" y="198" font-family="'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#0F172A">Syampadma Sashank Budithi</text>
+  <text x="230" y="226" font-family="'Segoe UI', sans-serif" font-size="14" fill="#475569">has successfully completed the online Specialization</text>
+
+  <!-- Main Title -->
+  <text x="230" y="276" font-family="'Segoe UI', sans-serif" font-size="36" font-weight="800" fill="#0F172A">Google AI Essentials</text>
+
+  <!-- Description -->
+  <text x="230" y="312" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#475569">Completed five courses developed by Google featuring hands-on</text>
+  <text x="230" y="332" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#475569">practice in AI fundamentals, prompting, productivity tools, and</text>
+  <text x="230" y="352" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#475569">responsible AI workflows.</text>
+
+  <!-- Signatory -->
+  <line x1="600" y1="168" x2="755" y2="168" stroke="#94A3B8" stroke-width="1"/>
+  <text x="600" y="158" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#1E293B">Amanda Brophy</text>
+  <text x="600" y="186" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#475569">Global Director of Google</text>
+  <text x="600" y="201" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#475569">Career Certificates</text>
+
+  <!-- Verification Footer -->
+  <text x="230" y="458" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">Authorized by Google &bull; Delivered via Coursera</text>
+  <text x="545" y="445" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">Verify this certificate at:</text>
+  <text x="545" y="463" font-family="monospace" font-size="10.5" font-weight="700" fill="#2563EB">coursera.org/verify/specialization/MBP1H8NLE9MC</text>
+</svg>

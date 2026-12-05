@@ -443,4 +443,90 @@ document.addEventListener('DOMContentLoaded', () => {
     div.innerText = string;
     return div.innerHTML;
   }
+
+  // -------------------------------------------------------------------------
+  // 9. Scroll Reveal Animations (IntersectionObserver)
+  // -------------------------------------------------------------------------
+  const revealTargets = document.querySelectorAll(
+    '.section-header, .about-story, .info-card, .skill-category-card, .featured-project-card, .timeline-card, .workshop-card, .contact-card, .form-card, .thanks-frame'
+  );
+
+  if ('IntersectionObserver' in window && revealTargets.length > 0) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      }
+    );
+
+    revealTargets.forEach((el, index) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.transitionDelay = `${(index % 4) * 60}ms`;
+      revealObserver.observe(el);
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 10. Custom Desktop Cursor Animation
+  // -------------------------------------------------------------------------
+  const cursorDot = document.getElementById('cursorDot');
+  const cursorRing = document.getElementById('cursorRing');
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (cursorDot && cursorRing && isFinePointer && !prefersReducedMotion) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let rafId = null;
+
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+      rafId = requestAnimationFrame(animateRing);
+    };
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+      cursorDot.classList.add('active');
+      cursorRing.classList.add('active');
+      if (!rafId) animateRing();
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursorDot.classList.remove('active');
+      cursorRing.classList.remove('active');
+    });
+
+    document.addEventListener('mousedown', () => cursorRing.classList.add('is-pressed'));
+    document.addEventListener('mouseup', () => cursorRing.classList.remove('is-pressed'));
+
+    const interactiveSelector = 'a, button, input, textarea, .filter-tab, .square-social-btn';
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        cursorDot.classList.add('is-hovering');
+        cursorRing.classList.add('is-hovering');
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        cursorDot.classList.remove('is-hovering');
+        cursorRing.classList.remove('is-hovering');
+      }
+    });
+  }
 });
