@@ -18,7 +18,7 @@ Designed with high-contrast navy and blue accents on a crisp white background, t
   5. **Skills & Competencies:** Interactive category filter tabs for Programming Languages (Python, Java, C++, C, HTML/CSS, SQL), Core CS (DSA, DBMS, Networks, OS, Android Dev), Databases (SQL, MongoDB, JSON), Developer Tools (Git/GitHub, VS Code, Android Studio), and UI/UX Design (Figma, Canva, Photoshop).
   6. **Featured Project (SLMS):** Comprehensive technical breakdown of the **SLMS** (Python LAN monitoring and administration dashboard monitoring 19 computers with sockets, threading, JSON serialization, and Tkinter GUI) with interactive modal architecture deep-dive.
   7. **Education Timeline:** 
-     - *Diploma in Computer Engineering*, Andhra Polytechnic, Kakinada (3rd Year / 5th Sem, Exp. 2027, Score: 59.33%).
+     - *Diploma in Computer Engineering*, Andhra Polytechnic, Kakinada (3rd Year / 6th Sem, Exp. 2027, Score: 59.33%).
      - *Secondary School Certificate (SSC)*, Sasi EM High School, Velivennu (CBSE, 74.8%, 2024).
   8. **Workshops:** Generative AI Workshop by *IncuXAI* (2026) and hands-on system laboratory work.
   9. **Contact & Connect:** Functional message form with client-side validation, direct social links (GitHub: [luckysyam547](https://github.com/luckysyam547), LinkedIn: [syampadma-sashank-budithi](https://www.linkedin.com/in/syampadma-sashank-budithi)), and editable placeholders for email and phone with instant copy-to-clipboard toast notifications.
@@ -128,7 +128,7 @@ You can preview the website immediately on your computer:
 ## 🎯 Verification & Integrity
 - **Name:** BUDITHI SYAMPADMA SASHANK
 - **Location:** Amalapuram, Andhra Pradesh, India
-- **College:** Andhra Polytechnic, Kakinada (Diploma in Computer Engineering, 3rd Year / 5th Sem, Exp. 2027, 59.33%)
+- **College:** Andhra Polytechnic, Kakinada (Diploma in Computer Engineering, 3rd Year / 6th Sem, Exp. 2027, 59.33%)
 - **School:** Sasi EM High School, Velivennu (SSC, CBSE, 74.8%, 2024)
 - **Flagship Project:** SLMS (Python LAN Monitoring & Administration Dashboard monitoring 19 computers; socket, threading, JSON, Tkinter)
 - **Workshop:** Generative AI, IncuXAI (2026)
