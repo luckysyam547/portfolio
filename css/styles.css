@@ -2365,3 +2365,61 @@ button, input, textarea {
     justify-content: center;
   }
 }
+
+/* --------------------------------------------------------------------------
+   20. Blue Backlight Hover Effect Across Portfolio Components
+   -------------------------------------------------------------------------- */
+.about-story,
+.info-card,
+.skill-category-card,
+.featured-project-card,
+.timeline-card,
+.workshop-card,
+.cert-compact-card,
+.contact-card,
+.form-card,
+.thanks-frame,
+.feat-box,
+.skill-badge-item,
+.contact-item {
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-image 0.25s ease;
+}
+
+.about-story:hover,
+.info-card:hover,
+.skill-category-card:hover,
+.featured-project-card:hover,
+.timeline-card:hover,
+.workshop-card:hover,
+.cert-compact-card:hover,
+.contact-card:hover,
+.form-card:hover,
+.thanks-frame:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.48);
+  box-shadow: 0 14px 34px -6px rgba(37, 99, 235, 0.34),
+              0 0 28px rgba(59, 130, 246, 0.24);
+  background-image: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.08),
+    transparent 68%
+  );
+}
+
+.feat-box:hover,
+.skill-badge-item:hover,
+.contact-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.26),
+              0 0 16px rgba(59, 130, 246, 0.18);
+  background-image: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.09),
+    transparent 70%
+  );
+}

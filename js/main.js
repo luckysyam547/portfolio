@@ -529,4 +529,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // -------------------------------------------------------------------------
+  // 11. Mouse-Tracking Blue Backlight on Portfolio Components
+  // -------------------------------------------------------------------------
+  const glowComponents = document.querySelectorAll(
+    '.about-story, .info-card, .skill-category-card, .featured-project-card, .timeline-card, .workshop-card, .cert-compact-card, .contact-card, .form-card, .thanks-frame, .feat-box, .skill-badge-item, .contact-item'
+  );
+
+  glowComponents.forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
 });
