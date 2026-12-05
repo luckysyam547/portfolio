@@ -1882,7 +1882,10 @@ button, input, textarea {
 }
 
 .cert-modal-dialog {
-  max-width: 820px;
+  max-width: 600px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  box-shadow: 0 24px 48px -8px rgba(15, 23, 42, 0.32),
+              0 0 30px rgba(37, 99, 235, 0.22);
 }
 
 .cert-modal-issuer {
@@ -2218,7 +2221,10 @@ button, input, textarea {
 }
 
 .cert-modal-dialog {
-  max-width: 820px;
+  max-width: 600px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  box-shadow: 0 24px 48px -8px rgba(15, 23, 42, 0.32),
+              0 0 30px rgba(37, 99, 235, 0.22);
 }
 
 .cert-modal-issuer {
@@ -2455,7 +2461,10 @@ button, input, textarea {
 }
 
 .cert-modal-dialog {
-  max-width: 820px;
+  max-width: 600px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  box-shadow: 0 24px 48px -8px rgba(15, 23, 42, 0.32),
+              0 0 30px rgba(37, 99, 235, 0.22);
 }
 
 .cert-modal-issuer {
