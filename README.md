@@ -102,7 +102,7 @@ Because the candidate's GitHub username is `luckysyam547`, you can host this dir
    npm i -g vercel
    vercel
    ```
-3. Or log into the Vercel dashboard, click **Add New Project**, import your GitHub repository, and click **Deploy**. No build command is required.
+3. Or log into the Vercel dashboard, click **Add New Project**, import your GitHub repository, and click **Deploye**. No build command is required.
 
 ---
 
