@@ -354,6 +354,45 @@ document.addEventListener('DOMContentLoaded', () => {
   if (closeCertModal) closeCertModal.addEventListener('click', () => closeModal(certModal));
   if (closeCertModalBtn) closeCertModalBtn.addEventListener('click', () => closeModal(certModal));
 
+  // Full-Screen Image Lightbox (2nd click on minimized modal image)
+  const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+  const fullscreenImg = document.getElementById('fullscreenImg');
+  const fullscreenCaption = document.getElementById('fullscreenCaption');
+  const closeFullscreenBtn = document.getElementById('closeFullscreenBtn');
+
+  const openFullscreen = () => {
+    if (!fullscreenOverlay || !certModalImg || !certModalImg.src) return;
+    if (fullscreenImg) {
+      fullscreenImg.src = certModalImg.src;
+      fullscreenImg.alt = certModalImg.alt || 'Full Screen Preview';
+    }
+    if (fullscreenCaption && certModalTitle) {
+      fullscreenCaption.textContent = certModalTitle.textContent;
+    }
+    fullscreenOverlay.classList.add('open');
+    fullscreenOverlay.setAttribute('aria-hidden', 'false');
+  };
+
+  const closeFullscreen = () => {
+    if (!fullscreenOverlay) return;
+    fullscreenOverlay.classList.remove('open');
+    fullscreenOverlay.setAttribute('aria-hidden', 'true');
+  };
+
+  if (certModalImg) {
+    certModalImg.addEventListener('click', openFullscreen);
+  }
+  if (closeFullscreenBtn) {
+    closeFullscreenBtn.addEventListener('click', closeFullscreen);
+  }
+  if (fullscreenOverlay) {
+    fullscreenOverlay.addEventListener('click', (e) => {
+      if (e.target === fullscreenOverlay || e.target === fullscreenImg) {
+        closeFullscreen();
+      }
+    });
+  }
+
   // Close modals on backdrop click
   [slmsModal, resumeModal, certModal].forEach((modal) => {
     if (modal) {
@@ -368,6 +407,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Global Escape key handler
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (fullscreenOverlay && fullscreenOverlay.classList.contains('open')) {
+        closeFullscreen();
+        return;
+      }
       if (slmsModal && slmsModal.classList.contains('open')) closeModal(slmsModal);
       if (resumeModal && resumeModal.classList.contains('open')) closeModal(resumeModal);
       if (certModal && certModal.classList.contains('open')) closeModal(certModal);

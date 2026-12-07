@@ -1298,8 +1298,9 @@
       </div>
       <div class="modal-body cert-modal-body">
         <div class="cert-modal-img-wrap">
-          <img src="" alt="Certificate Preview" id="certModalImg" class="cert-modal-img">
+          <img src="" alt="Certificate Preview" id="certModalImg" class="cert-modal-img" title="Click image to view full screen">
         </div>
+        <p class="cert-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click image to view full screen</p>
       </div>
       <div class="modal-footer">
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-sm hidden" id="certModalVerifyBtn">
@@ -1308,6 +1309,15 @@
         <button type="button" class="btn btn-primary btn-sm" id="closeCertModalBtn">Close</button>
       </div>
     </div>
+  </div>
+
+  <!-- FULL-SCREEN IMAGE LIGHTBOX OVERLAY -->
+  <div class="fullscreen-overlay" id="fullscreenOverlay" aria-hidden="true" role="dialog" aria-label="Full Screen Image Viewer">
+    <button type="button" class="fullscreen-close-btn" id="closeFullscreenBtn" aria-label="Close full screen image">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img src="" alt="Full Screen Preview" id="fullscreenImg" class="fullscreen-img" title="Click image or press Esc to exit full screen">
+    <p class="fullscreen-caption" id="fullscreenCaption"></p>
   </div>
 
   <!-- Toast Notification Container -->
