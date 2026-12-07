@@ -643,6 +643,67 @@
             </div>
           </div>
         </div>
+
+        <!-- MORE INFORMATION (Distilled from SLMS Project Documentation) -->
+        <div class="more-info-wrapper">
+          <div class="more-info-header">
+            <span class="badge-role"><i class="fa-solid fa-book-open"></i> Project Documentation Summary</span>
+            <h3 class="more-info-title">More Information</h3>
+          </div>
+
+          <div class="more-info-grid">
+            <!-- Column 1: Core System Modules & Capabilities -->
+            <div class="more-info-card">
+              <div class="cat-header">
+                <div class="cat-icon"><i class="fa-solid fa-cubes"></i></div>
+                <div class="cat-title-wrap">
+                  <h4 class="cat-title">9 Core Modules</h4>
+                  <span class="cat-sub">End-to-End Lab Orchestration</span>
+                </div>
+              </div>
+              <ul class="more-info-list">
+                <li><strong>Auth &amp; RBAC:</strong> JWT tokens + bcrypt (12 salt rounds) across Admin, Instructor &amp; Technician roles.</li>
+                <li><strong>Remote Control:</strong> Duplex WebSocket batch <em>message</em>, fullscreen <em>lock</em>, <em>restart</em> &amp; <em>shutdown</em>.</li>
+                <li><strong>Auditing &amp; Helpdesk:</strong> 32/64-bit Windows Registry software audit, issue ticketing, maintenance logs &amp; CSV/JSON exports.</li>
+                <li><strong>Alert Thresholds:</strong> Real-time alerts at RAM &gt; 80%/90%, CPU &gt; 85%/95%, Disk &lt; 10 GB, or 30s offline timeout.</li>
+              </ul>
+            </div>
+
+            <!-- Column 2: Performance, Security & Testing -->
+            <div class="more-info-card">
+              <div class="cat-header">
+                <div class="cat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <div class="cat-title-wrap">
+                  <h4 class="cat-title">Benchmarks &amp; Security</h4>
+                  <span class="cat-sub">Verified Engineering Metrics</span>
+                </div>
+              </div>
+              <ul class="more-info-list">
+                <li><strong>Scale &amp; Latency:</strong> Supports 100+ workstations on dedicated TCP port <code>18080</code> (&lt; 100 ms WebSocket latency; avoids dev ports 3000/5000/8000).</li>
+                <li><strong>Low Footprint:</strong> Client Agent &lt; 25 MB RAM (&lt; 1% CPU); Tauri v2 desktop app ~25 MB idle (&lt; 40 MB max).</li>
+                <li><strong>Reliability &amp; Crypto:</strong> SQLite WAL + offline outbox buffer, 5s SCM auto-recovery, and DPAPI machine encryption.</li>
+                <li><strong>Automated Tests:</strong> 22 PyTest backend/security tests + 271 Vitest frontend tests across 22 suites.</li>
+              </ul>
+            </div>
+
+            <!-- Column 3: Deployment & Academic Context -->
+            <div class="more-info-card">
+              <div class="cat-header">
+                <div class="cat-icon"><i class="fa-solid fa-server"></i></div>
+                <div class="cat-title-wrap">
+                  <h4 class="cat-title">Deployment &amp; Context</h4>
+                  <span class="cat-sub">Hardware, Rollout &amp; Academic Info</span>
+                </div>
+              </div>
+              <ul class="more-info-list">
+                <li><strong>Host PC:</strong> Windows 10/11 (64-bit), Dual-core 2.0 GHz+ (i5/Ryzen 5 rec.), 4&ndash;8 GB+ RAM, 1 Gbps LAN.</li>
+                <li><strong>Client PCs:</strong> Windows 10/11 (64-bit), 2&ndash;4 GB+ RAM, 250 MB+ storage; Session 0 <code>SLMSService</code> + Session 1 <code>SLMS_Notifier.exe</code>.</li>
+                <li><strong>Mass Rollout:</strong> Inno Setup 6 silent installers (<code>SLMS_Host_Setup.exe</code> &amp; <code>SLMS_Client_Agent_Setup.exe</code>) + headless CLI enrollment.</li>
+                <li><strong>Academic Project:</strong> Diploma in Computer Engineering (2026&ndash;2027), Andhra Polytechnic, Kakinada &bull; Roll No: <code>24010-CM-079</code> &bull; Guide: Mrs. Ch. Pravallika.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

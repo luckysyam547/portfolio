@@ -499,7 +499,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. Scroll Reveal Animations (IntersectionObserver)
   // -------------------------------------------------------------------------
   const revealTargets = document.querySelectorAll(
-    '.section-header, .about-story, .info-card, .skill-category-card, .featured-project-card, .timeline-card, .workshop-card, .cert-compact-card, .contact-card, .form-card, .thanks-frame'
+    '.section-header, .about-story, .info-card, .skill-category-card, .featured-project-card, .more-info-card, .timeline-card, .workshop-card, .cert-compact-card, .contact-card, .form-card, .thanks-frame'
   );
 
   if ('IntersectionObserver' in window && revealTargets.length > 0) {
@@ -585,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 11. Mouse-Tracking Blue Backlight on Portfolio Components
   // -------------------------------------------------------------------------
   const glowComponents = document.querySelectorAll(
-    '.about-story, .info-card, .skill-category-card, .featured-project-card, .timeline-card, .workshop-card, .cert-compact-card, .contact-card, .form-card, .thanks-frame, .feat-box, .skill-badge-item, .contact-item'
+    '.about-story, .info-card, .skill-category-card, .featured-project-card, .more-info-card, .timeline-card, .workshop-card, .cert-compact-card, .contact-card, .form-card, .thanks-frame, .feat-box, .skill-badge-item, .contact-item'
   );
 
   glowComponents.forEach((el) => {
@@ -595,4 +595,113 @@ document.addEventListener('DOMContentLoaded', () => {
       el.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
+
+  // -------------------------------------------------------------------------
+  // 12. Professional Scroll Depth (Desktop, Reduced-Motion Aware)
+  // -------------------------------------------------------------------------
+  const depthIntro = document.querySelector('.split-hero-left');
+  const depthPortrait = document.querySelector('.hero-portrait-img');
+  const depthProjectMedia = document.querySelector('.project-media');
+  const depthDesktopQuery = window.matchMedia('(min-width: 961px)');
+  const depthMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const depthElements = [depthIntro, depthPortrait, depthProjectMedia].filter(Boolean);
+  const depthContexts = [...new Set(
+    depthElements.map((el) => el.parentElement).filter(Boolean)
+  )];
+
+  let depthEnabled = false;
+  let depthFrame = null;
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  const resetScrollDepth = () => {
+    depthElements.forEach((el) => {
+      el.style.transform = '';
+      el.classList.remove('scroll-3d');
+    });
+    depthContexts.forEach((el) => el.classList.remove('scroll-perspective'));
+  };
+
+  const updateScrollDepth = () => {
+    depthFrame = null;
+    if (!depthEnabled) return;
+
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const viewportCenter = viewportHeight / 2;
+
+    // Hero layers separate gently as the opening section leaves the viewport.
+    if (depthIntro && depthPortrait) {
+      const hero = depthIntro.closest('.split-hero');
+      const heroRect = hero.getBoundingClientRect();
+
+      if (heroRect.bottom > 0 && heroRect.top < viewportHeight) {
+        const progress = clamp(-heroRect.top / Math.max(heroRect.height, 1), 0, 1);
+        const introOffset = progress * 16;
+        const portraitOffset = progress * 34;
+        const portraitRotation = progress * -2.5;
+        const portraitScale = 1 - progress * 0.025;
+
+        depthIntro.style.transform = `translate3d(0, ${introOffset.toFixed(2)}px, 0)`;
+        depthPortrait.style.transform = `translate3d(0, ${portraitOffset.toFixed(2)}px, 0) rotateY(${portraitRotation.toFixed(2)}deg) scale(${portraitScale.toFixed(4)})`;
+      }
+    }
+
+    // The project preview settles into a neutral position at viewport center.
+    if (depthProjectMedia) {
+      const mediaRect = depthProjectMedia.getBoundingClientRect();
+
+      if (mediaRect.bottom > 0 && mediaRect.top < viewportHeight) {
+        const mediaCenter = mediaRect.top + mediaRect.height / 2;
+        const scrollRange = viewportHeight / 2 + mediaRect.height / 2;
+        const position = clamp((viewportCenter - mediaCenter) / scrollRange, -1, 1);
+        const mediaOffset = position * 10;
+        const rotateX = position * 2.5;
+        const rotateY = position * -1.2;
+
+        depthProjectMedia.style.transform = `translate3d(0, ${mediaOffset.toFixed(2)}px, 0) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      }
+    }
+  };
+
+  const requestScrollDepthUpdate = () => {
+    if (!depthEnabled || depthFrame !== null) return;
+    depthFrame = window.requestAnimationFrame(updateScrollDepth);
+  };
+
+  const syncScrollDepth = () => {
+    const shouldEnable = depthDesktopQuery.matches && !depthMotionQuery.matches;
+
+    if (shouldEnable === depthEnabled) {
+      requestScrollDepthUpdate();
+      return;
+    }
+
+    depthEnabled = shouldEnable;
+
+    if (depthFrame !== null) {
+      window.cancelAnimationFrame(depthFrame);
+      depthFrame = null;
+    }
+
+    if (depthEnabled) {
+      depthElements.forEach((el) => el.classList.add('scroll-3d'));
+      depthContexts.forEach((el) => el.classList.add('scroll-perspective'));
+      requestScrollDepthUpdate();
+    } else {
+      resetScrollDepth();
+    }
+  };
+
+  window.addEventListener('scroll', requestScrollDepthUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollDepthUpdate, { passive: true });
+
+  [depthDesktopQuery, depthMotionQuery].forEach((query) => {
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', syncScrollDepth);
+    } else if (typeof query.addListener === 'function') {
+      query.addListener(syncScrollDepth);
+    }
+  });
+
+  syncScrollDepth();
 });

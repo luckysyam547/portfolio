@@ -2608,3 +2608,102 @@ button, input, textarea {
     transparent 70%
   );
 }
+
+/* --------------------------------------------------------------------------
+   21. More Information Section (Project Documentation Summary)
+   -------------------------------------------------------------------------- */
+.more-info-wrapper {
+  margin-top: 2.25rem;
+}
+
+.more-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.more-info-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.more-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.more-info-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-image 0.25s ease;
+}
+
+.more-info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.48);
+  box-shadow: 0 14px 34px -6px rgba(37, 99, 235, 0.34),
+              0 0 28px rgba(59, 130, 246, 0.24);
+  background-image: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.08),
+    transparent 68%
+  );
+}
+
+.more-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.more-info-list li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.more-info-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-600);
+}
+
+.more-info-list code {
+  background: var(--blue-50);
+  color: var(--navy-800);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 960px) {
+  .more-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .more-info-card {
+    padding: 1.25rem;
+  }
+}
