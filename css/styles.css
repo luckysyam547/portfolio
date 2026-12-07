@@ -1084,6 +1084,24 @@ button, input, textarea {
   gap: 1.15rem;
 }
 
+.project-media-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.project-media-btn .project-preview-img {
+  transition: transform 0.25s ease;
+}
+
+.project-media-btn:hover .project-preview-img {
+  transform: scale(1.02);
+}
+
 .project-media {
   background: var(--navy-900);
   border-radius: var(--radius-md);
