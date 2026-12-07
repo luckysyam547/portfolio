@@ -1078,6 +1078,12 @@ button, input, textarea {
   align-items: center;
 }
 
+.project-media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
 .project-media {
   background: var(--navy-900);
   border-radius: var(--radius-md);
